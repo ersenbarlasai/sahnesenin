@@ -27,7 +27,7 @@ function App() {
     let stopped = false;
     async function refresh() {
       try {
-        const res = await fetch('/api/prova', {
+        const res = await fetch(screen === 'admin' ? '/api/prova?ekran=admin' : '/api/prova', {
           headers: password ? { Authorization: 'Bearer ' + password } : {},
           signal: AbortSignal.timeout(5000)
         });
@@ -72,7 +72,8 @@ function App() {
     }
   }
 
-  const role = screen === 'sahne' ? 'sahne' : screen === 'juri' || !data?.canManage ? 'juri' : 'yonetim';
+  const role = screen === 'sahne' ? 'sahne' : screen === 'admin' ? 'yonetim'
+    : screen === 'juri' || !data?.canManage ? 'juri' : 'yonetim';
   return <>
     {role !== 'sahne' && <header>
       <b>Sahne Senin <em>Kaplan</em></b>
@@ -86,8 +87,19 @@ function App() {
     {offline && <p role="alert">Sunucuya ulaşılamıyor. Yeniden bağlanılıyor…</p>}
     {message && <p role="alert">{message}</p>}
     {!data && !offline && <p>Prova açılıyor…</p>}
-    {data?.mode === 'preview' && role !== 'sahne' && <p className="notice">Örnek kart · Salt okunur sahne</p>}
-    {data?.mode === 'cloud' && !data.canManage && screen === 'admin' ?
+    {data?.mode === 'preview' && role === 'juri' && <p className="notice">Örnek kart · Salt okunur sahne</p>}
+    {data && screen === 'admin' && !data.canManage && data.mode !== 'cloud' ?
+      <main className="jury">
+        <strong>Yönetim</strong>
+        <h1>Reji girişi kapalı</h1>
+        {data.mode === 'local' ? <p>Rejiyi sunucunun çalıştığı bilgisayarda 127.0.0.1 adresinden açın.</p> :
+          <>
+            {data.setup?.map(line => <p key={line}>{line}</p>)}
+            <p>Vercel ayarlarını değiştirdiyseniz Production sürümünü yeniden yayımlayıp bu sayfayı yenileyin.</p>
+          </>}
+        <button onClick={() => location.reload()}>Tekrar kontrol et</button>
+      </main> :
+    data?.mode === 'cloud' && !data.canManage && screen === 'admin' ?
       <form className="jury" onSubmit={event => {
         event.preventDefault();
         const key = new FormData(event.currentTarget).get('password');

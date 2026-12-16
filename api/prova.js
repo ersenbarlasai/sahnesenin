@@ -10,9 +10,23 @@ export default async function handler(req, res) {
   const { SUPABASE_URL, SUPABASE_SECRET_KEY, PROVA_PAROLASI, VERCEL_ENV } = process.env;
   const write = req.method === 'POST';
   if (!write && req.method !== 'GET') return reply(res, 405, { error: 'Geçersiz işlem.' });
-  if (VERCEL_ENV !== 'production' || !SUPABASE_URL || !SUPABASE_SECRET_KEY || !PROVA_PAROLASI || PROVA_PAROLASI.length < 24) {
+  // Ekrana yalnızca sabit yardım metinleri gönderilir, ayar değerleri gönderilmez.
+  const setup = [];
+  if (VERCEL_ENV !== 'production') {
+    setup.push('Reji girişi için Production dağıtımının adresini açın.');
+  } else {
+    if (!SUPABASE_URL?.trim()) setup.push('SUPABASE_URL ayarını ekleyin.');
+    if (!SUPABASE_SECRET_KEY?.trim()) setup.push('SUPABASE_SECRET_KEY ayarını ekleyin.');
+    if (!PROVA_PAROLASI) setup.push('PROVA_PAROLASI ayarını ekleyin.');
+    else if (PROVA_PAROLASI.length < 24 || PROVA_PAROLASI !== PROVA_PAROLASI.trim() || !/^[ -~]+$/.test(PROVA_PAROLASI)) {
+      setup.push('PROVA_PAROLASI için en az 24 karakterli rastgele bir ASCII parolası kullanın. Başında ve sonunda boşluk bırakmayın.');
+    }
+  }
+  if (setup.length) {
     if (write) return reply(res, 403, { error: 'Salt okunur önizleme.' });
-    return reply(res, 200, snapshot(entries[0], false, 'preview'));
+    const demo = snapshot(entries[0], false, 'preview');
+    const admin = new URL(req.url, 'https://localhost').searchParams.get('ekran') === 'admin';
+    return reply(res, 200, admin ? { ...demo, setup } : demo);
   }
 
   const supplied = req.headers.authorization;

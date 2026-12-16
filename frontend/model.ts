@@ -19,6 +19,7 @@ export interface Demo {
   juryCount: number;
   canManage: boolean;
   mode: 'local' | 'preview' | 'cloud';
+  setup?: string[];
 }
 
 export function details(entry: Entry) {
