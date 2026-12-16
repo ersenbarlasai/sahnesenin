@@ -7,7 +7,12 @@ function digest(value) {
 
 // Vercel önizlemelerinde yalnızca sabit örnek gösterilir.
 export default async function handler(req, res) {
-  const { SUPABASE_URL, SUPABASE_SECRET_KEY, PROVA_PAROLASI, VERCEL_ENV } = process.env;
+  const { SUPABASE_SECRET_KEY, PROVA_PAROLASI, VERCEL_ENV, VERCEL_PROJECT_PRODUCTION_URL } = process.env;
+  // Yalnızca kulübün Vercel projesi için doğrulanmış açık adres.
+  // İstemcinin gönderdiği Host başlığını kullanmayın.
+  const club = VERCEL_PROJECT_PRODUCTION_URL === 'sahnesenin.vercel.app';
+  const supabaseUrl = process.env.SUPABASE_URL?.trim() ||
+    (club ? 'https://zyloqpplbzlhonynpolk.supabase.co' : '');
   const write = req.method === 'POST';
   if (!write && req.method !== 'GET') return reply(res, 405, { error: 'Geçersiz işlem.' });
   // Ekrana yalnızca sabit yardım metinleri gönderilir, ayar değerleri gönderilmez.
@@ -15,7 +20,7 @@ export default async function handler(req, res) {
   if (VERCEL_ENV !== 'production') {
     setup.push('Reji girişi için Production dağıtımının adresini açın.');
   } else {
-    if (!SUPABASE_URL?.trim()) setup.push('SUPABASE_URL ayarını ekleyin.');
+    if (!supabaseUrl) setup.push('SUPABASE_URL ayarını ekleyin.');
     if (!SUPABASE_SECRET_KEY?.trim()) setup.push('SUPABASE_SECRET_KEY ayarını ekleyin.');
     if (!PROVA_PAROLASI) setup.push('PROVA_PAROLASI ayarını ekleyin.');
     else if (PROVA_PAROLASI.length < 24 || PROVA_PAROLASI !== PROVA_PAROLASI.trim() || !/^[ -~]+$/.test(PROVA_PAROLASI)) {
@@ -39,9 +44,11 @@ export default async function handler(req, res) {
   }
 
   try {
-    const url = new URL('/rest/v1/prova_sahnesi?id=eq.1&select=entry_id', SUPABASE_URL);
+    const url = new URL('/rest/v1/prova_sahnesi?id=eq.1&select=entry_id', supabaseUrl);
+    if (url.protocol !== 'https:') throw new Error('HTTPS gerekli');
     const response = await fetch(url, {
       method: write ? 'PATCH' : 'GET',
+      redirect: 'error',
       headers: {
         apikey: SUPABASE_SECRET_KEY,
         'Content-Type': 'application/json',

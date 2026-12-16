@@ -72,6 +72,7 @@ Yerel prova için bulut hesabı veya anahtar gerekmez. [Vercel ayarları](vercel
 1. Kulüp projesinde iki veritabanı betiği de uygulandı. Tekrar çalıştırmayın. Yeni bir test projesinde betikleri dosya sırasıyla bir kez uygulayın. Prova ekranları yalnızca seçili örneğin kimliğini kullanır.
 2. Vercel'de GitHub deposunu Vite projesi olarak içe aktarın. Üretim dalı `main`, derleme komutu `npm run build`, çıktı dizini `dist` ve Node.js sürümü 24.x olmalı.
 3. Yalnızca **Production** ortamında sunucu için `SUPABASE_URL`, `SUPABASE_SECRET_KEY` ve `PROVA_PAROLASI` tanımlayın. Prova için en az 24 karakterli rastgele bir ASCII parolası üretin. Bu parolayı sadece reji sorumluları kullanır. Yeniden dağıtım yapın.
+   Kulübün `sahnesenin.vercel.app` üretim projesinde `SUPABASE_URL` boşsa sunucu doğrulanmış kulüp projesinin açık adresini kullanır. Diğer projelerde bu değişken zorunludur. Anahtar ve parola her zaman Vercel ortamında saklanır.
 4. [Sunucu işlevi](api/prova.js) önizlemelerde veya eksik yapılandırmada ilk örneği salt okunur sunar. Kurulum tamamlandığında `/admin` adresinde prova parolasıyla oturum açıp `/juri` ve `/sahne` ekranlarından değişimi kontrol edin.
 
 **Gizlilik** · Bu depo herkese açıktır. Gerçek öğrenci ve jüri bilgilerini, kişisel giriş bağlantılarını, parolaları ve anahtarları dosyalara, hata raporlarına veya yapay zekâ konuşmalarına eklemeyin. Gizli değerler için `VITE_` öneki kullanmayın. Gerçek yarışma öncesi kullanıcı yetkileri ve veri erişimi ayrıca test edilmelidir.
