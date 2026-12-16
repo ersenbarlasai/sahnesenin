@@ -1,0 +1,19 @@
+{
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/admin",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/juri",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/sahne",
+      "destination": "/index.html"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+* { box-sizing: border-box; }
+:root { color-scheme: dark; font: 16px system-ui, sans-serif; color: #fff7f1; background: #190d1b; }
+body { margin: 0; }
+header, nav, .row, .headline, .judges { display: flex; align-items: center; gap: 12px; }
+header, .headline, .row { justify-content: space-between; }
+header, .admin { max-width: 920px; margin: auto; padding: 20px; }
+header { flex-wrap: wrap; }
+header b { font-size: 21px; letter-spacing: -0.6px; }
+a { color: #d5c2d1; text-decoration: none; padding: 12px 4px; }
+em, strong, a[aria-current=true], a:hover { color: #ffbf54; }
+strong { text-transform: uppercase; letter-spacing: .12em; font-size: 14px; }
+h1 { font-size: clamp(36px, 6vw, 66px); letter-spacing: -.045em; line-height: 1.1; margin: 14px 0 8px; overflow-wrap: anywhere; }
+p, small, .headline span { color: #dbc9d6; line-height: 1.5; }
+p { margin: 8px 0 16px; }
+small { display: block; margin-top: 4px; font-size: 14px; }
+.row { border-top: 1px solid #4e3046; padding: 16px 0; }
+.row b { font-size: 19px; }
+button { font: inherit; font-weight: 650; color: #29121e; background: #ffc25b; cursor: pointer; border: 0; border-radius: 9px; min-height: 44px; padding: 0 16px; flex-shrink: 0; }
+button:disabled { color: #a7ebc3; background: #1c4036; cursor: default; }
+button:enabled:hover { filter: brightness(1.2); }
+.hero, .stage { background: linear-gradient(90deg,#21071cbb,transparent), url('/sahne.webp') center/cover; }
+.hero { padding: 40px 6%; border-radius: 18px; margin-bottom: 16px; }
+.hero h1 { max-width: 73%; }
+.jury { max-width: 460px; margin: auto; padding: 20px 16px 60px; }
+.jury h1 { font-size: 36px; }
+fieldset { min-width: 0; margin: 22px 0; padding: 12px; border: 1px solid #57374e; border-radius: 12px; }
+legend { font-weight: bold; padding: 0 6px; }
+.scores { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+.scores button { padding: 0; }
+button[aria-pressed=false] { color: white; background: #432a40; }
+.stage { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 7vw; }
+.stage h1 { font-size: clamp(50px, 9vw, 170px); max-width: 70%; }
+.stage strong { font-size: clamp(16px,2.4vw,45px); }
+.stage p { font-size: clamp(22px,3.3vw,54px); }
+.judges { margin-top: 9vh; flex-wrap: wrap; }
+.judges span { padding: .5em 1em; border-radius: 2em; background: #372b3b; font-size: clamp(16px,2vw,35px); }
+[role=alert] { text-align: center; background: #701d39; color: white; padding: 12px; margin: 0; }
+@media (max-width: 500px) {
+  header, .admin { padding: 12px 16px; }
+  .headline h2 { font-size: 20px; }
+  .headline span { font-size: 13px; }
+  .hero { background-position: 60% center; }
+  .row button { padding: 0 10px; }
+}
+
+.notice { text-align: center; }
+.jury input { display: block; width: 100%; padding: 12px; margin: 12px 0; font-size: 16px; border-radius: 8px; }

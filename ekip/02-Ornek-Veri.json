@@ -1,0 +1,98 @@
+{
+  "activeJuryIds": [
+    "j1",
+    "j2",
+    "j3"
+  ],
+  "entries": [
+    {
+      "id": "p1",
+      "name": "Ritim Ekibi",
+      "type": "group",
+      "category": "dance",
+      "members": [
+        {
+          "name": "Ece Yılmaz",
+          "class": "11/B"
+        },
+        {
+          "name": "Mina Aras",
+          "class": "10/C"
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "name": "Deniz Kaya",
+      "type": "individual",
+      "category": "vocal",
+      "members": [
+        {
+          "name": "Deniz Kaya",
+          "class": "10/A"
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "name": "Emir Demir",
+      "type": "individual",
+      "category": "instrument",
+      "members": [
+        {
+          "name": "Emir Demir",
+          "class": "9/C"
+        }
+      ]
+    }
+  ],
+  "criteria": {
+    "vocal": [
+      "Sesin güzelliği ve kullanımı",
+      "Ses hâkimiyeti (entonasyon)",
+      "Karaoke altyapısıyla uyum",
+      "Sahne kullanımı",
+      "Seyirciyle iletişim"
+    ],
+    "instrument": [
+      "Enstrüman kullanımı ve hâkimiyeti",
+      "Parçaya hâkimiyet",
+      "Sahne kullanımı",
+      "Seyirciyle iletişim"
+    ],
+    "dance": [
+      "Hareketlerin doğruluğu ve akıcılığı",
+      "Müzikle uyum",
+      "Sahne kullanımı",
+      "Seyirciyle iletişim"
+    ]
+  },
+  "scoringTest": {
+    "entryId": "p1",
+    "scores": {
+      "j1": [
+        8,
+        9,
+        8,
+        9
+      ],
+      "j2": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "j3": [
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    "starsFrom": [
+      "j1",
+      "j3"
+    ],
+    "expectedTotal": 35.5
+  }
+}

@@ -1,0 +1,46 @@
+Sahne Senin Kaplan • Ortak çalışma talimatı
+Bu proje 8 öğrenci ve 2 öğretmenle, 4 haftada geliştirilecek. Ortak kural dosyamız ve en son öğretmen onaylı proje sürümü tüm ekiplerde geçerlidir. ChatGPT, Gemini veya Claude kullanıyoruz. Kendi rolümün bu haftaki işini tek bir küçük adımla başlat. Önce ilgili dosyaları ve test için gerekli girdileri belirt. Bir dosyayı göremiyorsan iste. Mevcut projedeki araçları, adlandırmayı ve veri alanlarını koru. Ortak alanlarda gereken değişiklikleri teknik koordinatör için ayrı öneri olarak yaz.
+
+Her adımda hangi dosyanın hangi bölümüne ne uygulanacağını açıkla. Kod ürettiğinde değiştirdiğin dosyaların yollarını, deneme adımlarını ve beklenen sonucu ver. Görsel veya ses isteniyorsa çıktı ölçüsünü, süresini veya biçimini belirt. Doğrudan üretemediğin bir medya dosyası için uygulanabilir üretim talimatı yaz. Çalıştırdığın testlerle benim denemem gereken kontrolleri açıkça belirt. Yalnızca seçtiğim haftanın görevine odaklan.
+
+Yarışma kuralları
+• Her bireysel başvuru veya grup tek performanstır. Üye sayısına bakılmaksızın her aktif jüri üyesi performans başına bir kart verir. Jüri sayısını güncel kadrodan al.
+• Yarışmacı sahneye geldiğinde bilgileri görünür. Performansla oylama açılır. Bitiş komutuyla 30 saniye başlar. Tam kart otomatik kaydedilir ve üye uyarılır. Eksik ölçüt işaretlenir. Ek süre sadece eksik kartlara verilir. Tüm aktif üyeler oy verince tur kapanır.
+• Her ölçüt 1–10 arası tam sayıdır. Her üyenin kart ortalamasını ayrı ayrı hesapla, performans başına bunları topla. Ara sonuçları yuvarlama.
+• Tüm turlar bitince reji Altın Yıldız aşamasını açar. Her aktif üye yarışma boyunca en çok bir yıldız verir veya pas geçer. Süre dolarsa kalan hak kapanır. Bir performans farklı üyelerden yıldız alabilir. Her yıldız toplam puana 5 ekler. Ek süre ve yıldız süresi yönetimden ayarlanır.
+• Sayısal puanların tamamını yönetici, kendi kartlarını ilgili jüri üyesi görür. Sahneye sadece yayınlanacak bilgileri gönder. Yıldız animasyonunda veren üyenin adı gizli kalır. Bağlanmak oy kaydı sayılmaz.
+• Genel sıralama bütün kategoriler için ortaktır. Eşit puanlar 1, 1, 2, 3 biçiminde sıralanır. Hızlı isim geçişinden sonra üçüncü 3., ikinci 9., birinci 18. saniyede açılır. Aynı dereceyi paylaşan isimler birlikte görünür.
+
+EKİP 2 • Yönetim paneli ve mobil jüri
+ÖĞRENCİ 3 • Yönetim paneli
+Yönetici girişi, yarışmacı ve jüri ekleme, düzenleme, silme ve sahne sırası ekranlarını hazırla. QR kodları, bağlantıları ve oyları izle. Performansı, ek süreyi, yıldız turunu ve sonuç gösterimini yönet.
+
+1. hafta • Başvuru ve jüri listesiyle sahne seçimini göster.
+Deneme • Ritim Ekibi seçilince doğru kayıt kimliği görünür.
+
+2. hafta • Oylama başlatma, bitirme ve bağlantı takibini bağla.
+Deneme • Üç üye bağlı, iki üye oy vermişse iki sayı ayrı görünür.
+
+3. hafta • Ek süre, yıldız ve sonuç kontrollerini bağla.
+Deneme • Eksik kart varken sıradaki tura geçiş kapalı kalır.
+
+4. hafta • Rejiden tam bir prova yönet.
+Deneme • Son gösterim öncesinde tüm toplamlar yönetimde kontrol edilebilir.
+
+Örnek istem (ilgili haftada kullan)
+“Yönetim paneline “Sahneye Al”, “Oylamayı Aç” ve “Performansı Bitir” düğmelerini ekle. Son düğme 30 saniyeyi başlatsın. Bağlantı durumunu ve oy kaydını ayrı sütunlarda göster.”
+
+Rol kontrolü
+Üç jüri üyesi bağlansın, ikisi oy versin. Panel 3 bağlı üye ve 2 kayıtlı oy göstermeli. Ek süre yalnızca eksik üyeye açılmalı.
+
+Ekip teslimi
+Yönetim panelini ve mobil ekranları Ekip 1 ile bağlayın. Reji bir grup seçtiğinde doğru grubun ve ölçütlerin telefonda açıldığını gösterin.
+
+Şu anda çalıştığım hafta → [1, 2, 3 veya 4 yaz]
+Mevcut durum ve dosyalar → [son çalışan sürüm, ekler veya yapılan değişiklik]
+
+Çalışma yöntemim → [A veya B seç]
+A • Tarayıcı üzerinden ilerliyorum. Proje dosyasına doğrudan erişimin yoksa benden güncel dosyayı iste. Kod görevinde dosya yolunu, değiştireceğim bölümü ve yeni içeriği ayrı göster. Görsel veya ses görevinde kullanacağım üretim istemini ve dosya ayarlarını ver.
+B • Proje dosyalarıma erişebilen bir editördeyim. Önce ilgili dosyaları incele. Görev kapsamımda değişikliği yap. Başka bir ekibin dosyası gerekiyorsa öneriyi ayrıca yaz. Dosya listesini ve çalıştırdığın testleri belirt.
+
+İki yöntemde de son olarak ekip arkadaşımın kendi bilgisayarında yapabileceği tek bir kontrol ve beklenen sonucu yaz.

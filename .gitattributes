@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.webp binary
+*.png binary
+*.pdf binary
+*.mp3 binary
+*.wav binary
