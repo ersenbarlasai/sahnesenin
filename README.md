@@ -6,6 +6,10 @@ Yapay zekâ kulübünün bir aylık yarışma projesi. Sekiz öğrenci dört iki
 
 Bu sürüm bir **ekran provasıdır**. Herkes kurgusal verilerle çalışır. Jürinin 1–10 arasındaki seçimleri cihazda kalır ve yarışmacı değişince silinir. Kimlik doğrulamalı jüri girişi, QR, oy kaydı, sayaç, Altın Yıldız ve sıralama öğrenci görevleridir.
 
+## Veritabanı
+
+[Kurallar, sunucu çağrıları ve testler](supabase/README.md) teknik ekibin ortak başvuru kaynağıdır. Tarayıcıdaki prova hâlâ örnek kartlarla çalışır. Telefonlardan gerçek oy kaydı için sunucu ve oturum bağlantıları geliştirilmelidir.
+
 ## İlk toplantı
 
 1. [Başlangıç rehberini](ekip/00-Buradan-Baslayin.txt) okuyun. Öğretmeninizden görev numaranızı alın.
@@ -63,9 +67,9 @@ Rejiyi bilgisayarda [127.0.0.1:4173/admin](http://127.0.0.1:4173/admin) üzerind
 
 ## Teknik koordinatör için bulut provası
 
-Yerel prova için bulut hesabı veya anahtar gerekmez. [Vercel ayarları](vercel.json) ve [örnek tablo betiği](supabase/migrations/202612160001_prova_sahnesi.sql) sonraki kurulum içindir.
+Yerel prova için bulut hesabı veya anahtar gerekmez. [Vercel ayarları](vercel.json) ve [veritabanı dosyaları](supabase/migrations) depodadır.
 
-1. Supabase üzerinde betiği inceleyip bir kez uygulayın. Tablo yalnızca seçili örnek performansın kimliğini saklar. Doğrudan istemci erişimi kapalıdır.
+1. Kulüp projesinde iki veritabanı betiği de uygulandı. Tekrar çalıştırmayın. Yeni bir test projesinde betikleri dosya sırasıyla bir kez uygulayın. Prova ekranları yalnızca seçili örneğin kimliğini kullanır.
 2. Vercel'de GitHub deposunu Vite projesi olarak içe aktarın. Üretim dalı `main`, derleme komutu `npm run build`, çıktı dizini `dist` ve Node.js sürümü 24.x olmalı.
 3. Yalnızca **Production** ortamında sunucu için `SUPABASE_URL`, `SUPABASE_SECRET_KEY` ve `PROVA_PAROLASI` tanımlayın. Prova için en az 24 karakterli rastgele bir ASCII parolası üretin. Bu parolayı sadece reji sorumluları kullanır. Yeniden dağıtım yapın.
 4. [Sunucu işlevi](api/prova.js) önizlemelerde veya eksik yapılandırmada ilk örneği salt okunur sunar. Kurulum tamamlandığında `/admin` adresinde prova parolasıyla oturum açıp `/juri` ve `/sahne` ekranlarından değişimi kontrol edin.
