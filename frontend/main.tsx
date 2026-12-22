@@ -3,6 +3,9 @@ import { useEffect, useState } from 'react';
 import { Admin } from './admin/Admin';
 import { Stage } from './stage/Stage';
 import { Jury } from './jury/Jury';
+import { Contest } from './admin/Contest';
+import { JuryContest } from './jury/JuryContest';
+import { StageContest } from './stage/StageContest';
 import type { Demo } from './model';
 import './style.css';
 
@@ -113,9 +116,11 @@ function App() {
         <button>Giriş yap</button>
       </form> :
       <>
-        {data && role === 'yonetim' && <Admin data={data} select={select} busy={busy || offline}/>}
-        {data && role === 'juri' && <Jury key={data.current.id} data={data}/>}
-        {data && role === 'sahne' && <Stage data={data}/>}
+        {data && role === 'yonetim' && <Contest password={password}>
+          <Admin data={data} select={select} busy={busy || offline}/>
+        </Contest>}
+        {data && role === 'juri' && <JuryContest><Jury key={data.current.id} data={data}/></JuryContest>}
+        {data && role === 'sahne' && <StageContest><Stage data={data}/></StageContest>}
       </>
     }
   </>;

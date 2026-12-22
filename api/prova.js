@@ -1,32 +1,11 @@
-import { createHash, timingSafeEqual } from 'node:crypto';
+import { cloudConfig, hasRejiPassword } from '../backend/bulut.mjs';
 import { entries, reply, snapshot } from '../backend/sample.mjs';
-
-function digest(value) {
-  return createHash('sha256').update(value).digest();
-}
 
 // Vercel önizlemelerinde yalnızca sabit örnek gösterilir.
 export default async function handler(req, res) {
-  const { SUPABASE_SECRET_KEY, PROVA_PAROLASI, VERCEL_ENV, VERCEL_PROJECT_PRODUCTION_URL } = process.env;
-  // Yalnızca kulübün Vercel projesi için doğrulanmış açık adres.
-  // İstemcinin gönderdiği Host başlığını kullanmayın.
-  const club = VERCEL_PROJECT_PRODUCTION_URL === 'sahnesenin.vercel.app';
-  const supabaseUrl = process.env.SUPABASE_URL?.trim() ||
-    (club ? 'https://zyloqpplbzlhonynpolk.supabase.co' : '');
+  const { supabaseUrl, secretKey, setup } = cloudConfig();
   const write = req.method === 'POST';
   if (!write && req.method !== 'GET') return reply(res, 405, { error: 'Geçersiz işlem.' });
-  // Ekrana yalnızca sabit yardım metinleri gönderilir, ayar değerleri gönderilmez.
-  const setup = [];
-  if (VERCEL_ENV !== 'production') {
-    setup.push('Reji girişi için Production dağıtımının adresini açın.');
-  } else {
-    if (!supabaseUrl) setup.push('SUPABASE_URL ayarını ekleyin.');
-    if (!SUPABASE_SECRET_KEY?.trim()) setup.push('SUPABASE_SECRET_KEY ayarını ekleyin.');
-    if (!PROVA_PAROLASI) setup.push('PROVA_PAROLASI ayarını ekleyin.');
-    else if (PROVA_PAROLASI.length < 24 || PROVA_PAROLASI !== PROVA_PAROLASI.trim() || !/^[ -~]+$/.test(PROVA_PAROLASI)) {
-      setup.push('PROVA_PAROLASI için en az 24 karakterli rastgele bir ASCII parolası kullanın. Başında ve sonunda boşluk bırakmayın.');
-    }
-  }
   if (setup.length) {
     if (write) return reply(res, 403, { error: 'Salt okunur önizleme.' });
     const demo = snapshot(entries[0], false, 'preview');
@@ -35,7 +14,7 @@ export default async function handler(req, res) {
   }
 
   const supplied = req.headers.authorization;
-  const canManage = !!supplied && timingSafeEqual(digest(supplied), digest('Bearer ' + PROVA_PAROLASI));
+  const canManage = hasRejiPassword(req);
   if ((supplied || write) && !canManage) return reply(res, 403, { error: 'Reji girişi gerekli.' });
 
   const id = new URL(req.url, 'https://localhost').searchParams.get('id');
@@ -50,7 +29,7 @@ export default async function handler(req, res) {
       method: write ? 'PATCH' : 'GET',
       redirect: 'error',
       headers: {
-        apikey: SUPABASE_SECRET_KEY,
+        apikey: secretKey,
         'Content-Type': 'application/json',
         Prefer: 'return=representation'
       },

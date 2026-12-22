@@ -45,3 +45,26 @@ button[aria-pressed=false] { color: white; background: #432a40; }
 
 .notice { text-align: center; }
 .jury input { display: block; width: 100%; padding: 12px; margin: 12px 0; font-size: 16px; border-radius: 8px; }
+
+/* Oylama akışı */
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.wrap { flex-wrap: wrap; }
+button.quiet { color: #fff7f1; background: #432a40; }
+button.quiet:disabled, fieldset:disabled button, .submit button:disabled, .row button:disabled { cursor: default; opacity: .55; }
+.submit button:disabled { color: #29121e; background: #ffc25b; }
+fieldset:disabled button[aria-pressed=true] { color: #29121e; background: #ffc25b; opacity: 1; }
+fieldset:disabled button[aria-pressed=false] { color: white; background: #432a40; }
+fieldset.missing { border: 2px solid #ffbf54; }
+.saved, .on { color: #a7ebc3; }
+.off { color: #ffb3a7; }
+p.saved { background: #1c4036; padding: 12px; border-radius: 9px; }
+.timer { position: sticky; top: 0; z-index: 1; padding: 10px; text-align: center; background: #432a40; border-radius: 9px; }
+.timer b { font-size: 26px; color: #ffbf54; }
+.jury [role=alert] { border-radius: 9px; margin: 12px 0; }
+.jury .submit { position: sticky; bottom: 0; background: #190d1b; padding: 12px 0; }
+.submit button { width: 100%; margin-top: 8px; }
+.invite { flex-basis: 100%; }
+.admin input { min-height: 44px; padding: 0 12px; font: inherit; border-radius: 9px; border: 1px solid #57374e; background: #29121e; color: inherit; }
+.admin input[type=number] { width: 90px; }
+.invite input { flex: 1; min-width: 0; margin-bottom: 8px; }
+.judges .voted { background: #1c4036; color: #a7ebc3; }

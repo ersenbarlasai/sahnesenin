@@ -4,11 +4,11 @@ Yapay zekâ kulübünün bir aylık yarışma projesi. Sekiz öğrenci dört iki
 
 **İlk hedef** · Rejiden bir grup veya bireysel yarışmacı seçin. Aynı adı sahnede ve telefonda görün. Jüri kartında kategoriye ait ölçütlerin açıldığını kontrol edin.
 
-Bu sürüm bir **ekran provasıdır**. Herkes kurgusal verilerle çalışır. Jürinin 1–10 arasındaki seçimleri cihazda kalır ve yarışmacı değişince silinir. Kimlik doğrulamalı jüri girişi, QR, oy kaydı, sayaç, Altın Yıldız ve sıralama öğrenci görevleridir.
+Bu sürümde iki prova vardır. **Ekran provasında** jürinin seçimleri cihazda kalır ve yarışmacı değişince silinir. **Oylama provasında** jüri kişisel bağlantıyla girer, oylar veritabanına kaydedilir, 30 saniye ve ek süre çalışır. İkisi de kurgusal verilerle çalışır. Gerçek başvuru ve jüri kaydı ekranları, QR, Altın Yıldız ve sıralama gösterimi öğrenci görevleridir.
 
 ## Veritabanı
 
-[Kurallar, sunucu çağrıları ve testler](supabase/README.md) teknik ekibin ortak başvuru kaynağıdır. Tarayıcıdaki prova hâlâ örnek kartlarla çalışır. Telefonlardan gerçek oy kaydı için sunucu ve oturum bağlantıları geliştirilmelidir.
+[Kurallar, sunucu çağrıları ve testler](supabase/README.md) teknik ekibin ortak başvuru kaynağıdır. Jüri girişi ve oy kaydı `/api/yarisma` ucundan bu kurallara bağlanır.
 
 ## İlk toplantı
 
@@ -40,6 +40,20 @@ npm run dev
 ```
 
 Üç ayrı sekmede [yönetimi](http://127.0.0.1:5173/admin), [jüri kartını](http://127.0.0.1:5173/juri) ve [sahneyi](http://127.0.0.1:5173/sahne) açın. Ritim Ekibi ile başlayın. Vokal yarışmacısını sahneye alın. Jürinin dört dans ölçütünün yerini beş vokal ölçütü almalı. Enstrümanda dört ölçüt görünmeli. Sunucuyu Ctrl+C ile durdurun.
+
+### Oylama provası
+
+1. Yönetimde **Oylama provasını kur** düğmesine basın. Her jüri üyesi için **Bağlantı oluştur** deyin ve bağlantıyı yalnızca o üyeye verin.
+2. Üye bağlantıyı açıp adını onaylar. Bağlantı 7 gün geçerlidir. **Yeni bağlantı** veya **İptal et** eski oturumu kapatır.
+3. Yönetimde **Başlat**, performans bitince **Performansı bitir** deyin. 30 saniye dolunca tam kartlar otomatik kaydedilir. Eksik kart varsa ek süre verin.
+
+Tek bilgisayarda birden çok jüriyi denemek için her bağlantıyı ayrı bir gizli pencerede veya tarayıcı profilinde açın. Yerel sunucu oyları bellekte tutar. Yeniden başlatınca silinir.
+
+Testler bulut hesabı istemez. Veritabanı kuralları bilgisayarda çalışır.
+
+```sh
+npm test
+```
 
 ### Gerçek telefonla yerel prova
 
@@ -73,6 +87,6 @@ Yerel prova için bulut hesabı veya anahtar gerekmez. [Vercel ayarları](vercel
 2. Vercel'de GitHub deposunu Vite projesi olarak içe aktarın. Üretim dalı `main`, derleme komutu `npm run build`, çıktı dizini `dist` ve Node.js sürümü 24.x olmalı.
 3. Yalnızca **Production** ortamında sunucu için `SUPABASE_URL`, `SUPABASE_SECRET_KEY` ve `PROVA_PAROLASI` tanımlayın. Prova için en az 24 karakterli rastgele bir ASCII parolası üretin. Bu parolayı sadece reji sorumluları kullanır. Yeniden dağıtım yapın.
    Kulübün `sahnesenin.vercel.app` üretim projesinde `SUPABASE_URL` boşsa sunucu doğrulanmış kulüp projesinin açık adresini kullanır. Diğer projelerde bu değişken zorunludur. Anahtar ve parola her zaman Vercel ortamında saklanır.
-4. [Sunucu işlevi](api/prova.js) önizlemelerde veya eksik yapılandırmada ilk örneği salt okunur sunar. Kurulum tamamlandığında `/admin` adresinde prova parolasıyla oturum açıp `/juri` ve `/sahne` ekranlarından değişimi kontrol edin.
+4. Sunucu işlevleri ([prova](api/prova.js) ve [yarışma](api/yarisma.js)) önizlemelerde veya eksik yapılandırmada yalnızca salt okunur örnek sunar. Kurulum tamamlandığında `/admin` adresinde prova parolasıyla oturum açıp `/juri` ve `/sahne` ekranlarından değişimi kontrol edin.
 
 **Gizlilik** · Bu depo herkese açıktır. Gerçek öğrenci ve jüri bilgilerini, kişisel giriş bağlantılarını, parolaları ve anahtarları dosyalara, hata raporlarına veya yapay zekâ konuşmalarına eklemeyin. Gizli değerler için `VITE_` öneki kullanmayın. Gerçek yarışma öncesi kullanıcı yetkileri ve veri erişimi ayrıca test edilmelidir.

@@ -2,10 +2,14 @@ import { createServer } from 'node:http';
 import { readdirSync, readFileSync } from 'node:fs';
 import { networkInterfaces } from 'node:os';
 import { demo } from './backend/prova.mjs';
+import { localContest } from './backend/yerel.mjs';
 
 const port = 4173;
 const lan = process.argv.includes('--ag');
 const types = { html: 'text/html', css: 'text/css', js: 'text/javascript', webp: 'image/webp', png: 'image/png' };
+const lanAddresses = !lan ? [] : Object.values(networkInterfaces()).flat()
+  .filter(card => card.family === 'IPv4' && !card.internal).map(card => 'http://' + card.address + ':' + port);
+const contest = localContest(lanAddresses);
 const files = new Map();
 const folder = new URL('./dist/', import.meta.url);
 
@@ -23,6 +27,7 @@ try {
 const server = createServer((req, res) => {
   const path = req.url.split('?')[0];
   if (path === '/api/prova') return demo(req, res);
+  if (path === '/api/yarisma') return contest(req, res);
   const file = files.get(['/', '/admin', '/sahne', '/juri'].includes(path) ? '/index.html' : path);
   if (!file) {
     res.writeHead(404);
@@ -37,13 +42,9 @@ server.on('error', error => {
 });
 server.listen(port, lan ? '0.0.0.0' : '127.0.0.1', () => {
   console.log('Yönetim  http://127.0.0.1:' + port);
-  if (lan) {
-    for (const card of Object.values(networkInterfaces()).flat()) {
-      if (card.family !== 'IPv4' || card.internal) continue;
-      const base = 'http://' + card.address + ':' + port;
-      console.log('Jüri     ' + base + '/juri');
-      console.log('Sahne    ' + base + '/sahne');
-    }
+  for (const base of lanAddresses) {
+    console.log('Jüri     ' + base + '/juri');
+    console.log('Sahne    ' + base + '/sahne');
   }
   console.log('Kapatmak için Ctrl+C');
 });
