@@ -6,18 +6,18 @@ Kulübün Supabase projesinde iki geçiş de uygulanmıştır. [Prova](migration
 
 | Nesne | Amaç |
 |---|---|
-| `prova_sahnesi` | Tek kurgusal örnek seçimi. Mevcut `/api/prova` yalnızca bu tabloya bağlanır. |
+| `prova_sahnesi` | Tek kurgusal örnek seçimi. `/api/prova` yalnızca bu tabloya, `/api/yarisma` diğerlerine bağlanır. |
 | `yarismalar` | Her yarışma için aşama, sahnedeki performans ve sunucuya göre son an |
 | `kategoriler` | Ortak JSON ile aynı sıradaki ölçütler. Vokal 5, enstrüman ve dans 4 ölçütlüdür. |
 | `performanslar`, `uyeler` | Bir başvuruya bir sahne sırası verilir. Bireysel kayıtta bir, grup kaydında en az iki üye bulunur. |
-| `juriler`, `juri_oturumlari` | Aktif kadro ve ileride bağlanacak kişisel oturumlar. Oturum kaydı oy sayılmaz. |
+| `juriler`, `juri_oturumlari` | Aktif kadro ve kişisel oturumlar. Oturum kaydı oy sayılmaz. |
 | `kartlar` | Her jüri ve performans çifti için tek satır. Boş ölçüt değeri `null` olur. |
 | `yildizlar` | Her jüri için tek karar. Performans seçimi +5, boş seçim pas anlamına gelir. |
 | `genel_siralama` | Final bittikten sonra toplamı ve ortak dereceyi veren görünüm |
 
 ## Uygulama bağlantısı için görevler
 
-Bu bölüm veritabanındaki işlemleri anlatır. Reji paneli, jüri girişi, zamanlayıcı ve sahne yayını henüz bu işlemleri çağırmıyor.
+[Yarışma ucu](../backend/yarisma.mjs) jüri girişini, kart kaydını, 30 saniyeyi, ek süreyi ve sahne yayınını bu işlemlere bağlar. Süre kontrolü ekranların düzenli isteklerinde yapılır. Açık ekran yoksa ilk istekte işlenir. Yıldız ve sıralama henüz bağlı değildir. Aşağıdaki maddeler yeni geliştirmelerde de geçerlidir.
 
 1. **Ekip 1** sunucuda reji ve jüri oturumlarını doğrular. Jüri kimliğini doğrulanmış oturumdan bulur. Her istekte yarışma, aktiflik, süre ve iptali denetler. Oturum için güvenli rastgele bir değer üretir. Veritabanında yalnız SHA-256 özetini tutar. Herkese açık depoya gerçek veriler eklemez.
 2. **Ekip 2** reji komutlarını ve jüri kartını kendi sunucu uçlarına bağlar. Her dokunuşta taslağı kaydeder. Bekleyen istekleri sıraya alır. Son onaylanmış taslağı ve kalan süreyi bağlantı yenilenince yükler.

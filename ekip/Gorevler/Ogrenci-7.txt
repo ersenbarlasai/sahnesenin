@@ -1,5 +1,5 @@
 Sahne Senin Kaplan • Ortak çalışma talimatı
-Bu proje 8 öğrenci ve 2 öğretmenle, 4 haftada geliştirilecek. Ortak kural dosyamız ve en son öğretmen onaylı proje sürümü tüm ekiplerde geçerlidir. ChatGPT, Gemini veya Claude kullanıyoruz. Kendi rolümün bu haftaki işini tek bir küçük adımla başlat. Önce ilgili dosyaları ve test için gerekli girdileri belirt. Bir dosyayı göremiyorsan iste. Mevcut projedeki araçları, adlandırmayı ve veri alanlarını koru. Ortak alanlarda gereken değişiklikleri teknik koordinatör için ayrı öneri olarak yaz.
+Bu proje 8 öğrenci ve 2 öğretmenle, 4 haftada geliştirilecek. Ortak kural dosyamız ve en son öğretmen onaylı proje sürümü tüm ekiplerde geçerlidir. Yalnızca öğretmenimin onayladığı yapay zekâ aracını kullanıyorum. Kendi rolümün bu haftaki işini tek bir küçük adımla başlat. Önce ilgili dosyaları ve test için gerekli girdileri belirt. Bir dosyayı göremiyorsan iste. Mevcut projedeki araçları, adlandırmayı ve veri alanlarını koru. Ortak alanlarda gereken değişiklikleri teknik koordinatör için ayrı öneri olarak yaz.
 
 Her adımda hangi dosyanın hangi bölümüne ne uygulanacağını açıkla. Kod ürettiğinde değiştirdiğin dosyaların yollarını, deneme adımlarını ve beklenen sonucu ver. Görsel veya ses isteniyorsa çıktı ölçüsünü, süresini veya biçimini belirt. Doğrudan üretemediğin bir medya dosyası için uygulanabilir üretim talimatı yaz. Çalıştırdığın testlerle benim denemem gereken kontrolleri açıkça belirt. Yalnızca seçtiğim haftanın görevine odaklan.
 
@@ -15,11 +15,20 @@ EKİP 4 • Animasyon, ses ve sahne yazılımı
 ÖĞRENCİ 7 • Sahne yazılımı ve animasyon
 Jenerik, hareketli logo, yarışmacı girişi ve kategori geçişlerini hazırla. Jüri isimlerini aktif kadroya göre yerleştir. Oy onayını, yıldız ve konfeti efektini, hızlı isim geçişini ve ortak dereceleri işle.
 
-1. hafta • Örnek veriden grup adını ve jüri listesini göster.
-Deneme • Farklı sayıda üyeyle tüm isimler sığar.
+Hazır olan
+Sahne yarışmacıyı, kalan süreyi ve jüri adlarını sunucudan alıyor. Oyu kaydedilen üye yeşil ve onay işaretli görünüyor.
 
-2. hafta • Sahneyi oy kaydı bildirimine bağla.
-Deneme • Sadece oyu kaydedilen üye yeşil ve onay işaretli görünür.
+Çalışma dosyalarım
+frontend/stage/. Efekt stillerini kendi klasöründe ayrı bir CSS dosyasında tut.
+
+Birlikte karar
+Öğrenci 2 ile sonuç alanlarını, Öğrenci 6 ile zeminleri, Öğrenci 8 ile sesin başlama anlarını kararlaştırın.
+
+1. hafta • Hazır sahneyi üç ve sekiz jüri adıyla dene. Yarışmacı girişi için kısa bir geçiş ekle.
+Deneme • Farklı sayıda üyeyle ve uzun grup adıyla tüm isimler sığar.
+
+2. hafta • Kategori zeminlerini, hareketli logoyu ve kategori geçişlerini ekle.
+Deneme • Yalnızca bağlanan üye yeşil olmaz. Oyu kaydedilen üye yeşil ve onay işaretli görünür.
 
 3. hafta • Yıldız, konfeti, hızlı isim geçişi ve derece gösterimini uygula.
 Deneme • Üç derece 3., 9., 18. saniyelerde açılır. İki birinci birlikte görünür.
@@ -28,13 +37,23 @@ Deneme • Üç derece 3., 9., 18. saniyelerde açılır. İki birinci birlikte 
 Deneme • Seyirci ekranında sayısal puan ve yıldız veren üyenin kimliği görünmez.
 
 Örnek istem (ilgili haftada kullan)
-“Ekip 3’ün arka planına aktif jüri isimlerini yerleştir. Sunucudan oy kaydı gelince ilgili ismi yeşile çevir ve yanına onay işareti koy. Üç ve sekiz kişilik örneklerle yerleşimi göster.”
+“frontend/stage/StageContest.tsx dosyasını incele. Yeni yarışmacı sahneye gelince adını kısa bir geçişle göster. Hareketi azalt ayarı açıksa geçişi kapat. Üç ve sekiz jüri adıyla yerleşimi koru.”
 
 Rol kontrolü
 Bir üye yalnızca bağlansın, bir diğeri oy versin. Sadece oy verenin adı yeşil olmalı. İki birinci aynı anda görünmeli.
 
 Ekip teslimi
 Her animasyonun ve sesin dosyasını, hangi komutla başlayıp biteceğini gösteren listeyle teslim edin. Ekip 1 ve 3 ile projeksiyonda prova yapın.
+
+Dikkat edeceklerim
+• Depo herkese açıktır. Gerçek ad, sınıf, parola, anahtar veya jüri bağlantısını depoya ve yapay zekâ sohbetine yazmam. Böyle bir bilgi görürsen kullanma, beni uyar.
+• Yalnızca kendi çalışma dosyalarımı değiştiririm. main.tsx, contest.ts, style.css, package.json ve backend/yarisma.mjs ortaktır. Gereken değişikliği önce teknik koordinatöre öneririm.
+• Uygulanmış veritabanı dosyalarını değiştirmem. Gerçek Supabase projesine bağlanmam. Yerel oylama provasını kullanırım.
+• Puanları ve yıldızı veren üyeyi sahneye göndermem.
+• Kod gönderiyorsam npm run build ve npm test sonucuna bakarım. Testi geçirmek için testi silmem veya gevşetmem.
+• Ne yaptığını açıklayamadığım kodu göndermem. Anlamadığım bölümü sana sorarım.
+• Kullanım izni olmayan görsel, yazı tipi veya sesi eklemem.
+• Renk ve logo için ekip/04-Marka-Rehberi.txt dosyasına uyarım. Kaplan logosunu yeniden çizmem ve değiştirmem.
 
 Şu anda çalıştığım hafta → [1, 2, 3 veya 4 yaz]
 Mevcut durum ve dosyalar → [son çalışan sürüm, ekler veya yapılan değişiklik]

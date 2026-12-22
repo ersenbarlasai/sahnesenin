@@ -1,5 +1,5 @@
 Sahne Senin Kaplan • Ortak çalışma talimatı
-Bu proje 8 öğrenci ve 2 öğretmenle, 4 haftada geliştirilecek. Ortak kural dosyamız ve en son öğretmen onaylı proje sürümü tüm ekiplerde geçerlidir. ChatGPT, Gemini veya Claude kullanıyoruz. Kendi rolümün bu haftaki işini tek bir küçük adımla başlat. Önce ilgili dosyaları ve test için gerekli girdileri belirt. Bir dosyayı göremiyorsan iste. Mevcut projedeki araçları, adlandırmayı ve veri alanlarını koru. Ortak alanlarda gereken değişiklikleri teknik koordinatör için ayrı öneri olarak yaz.
+Bu proje 8 öğrenci ve 2 öğretmenle, 4 haftada geliştirilecek. Ortak kural dosyamız ve en son öğretmen onaylı proje sürümü tüm ekiplerde geçerlidir. Yalnızca öğretmenimin onayladığı yapay zekâ aracını kullanıyorum. Kendi rolümün bu haftaki işini tek bir küçük adımla başlat. Önce ilgili dosyaları ve test için gerekli girdileri belirt. Bir dosyayı göremiyorsan iste. Mevcut projedeki araçları, adlandırmayı ve veri alanlarını koru. Ortak alanlarda gereken değişiklikleri teknik koordinatör için ayrı öneri olarak yaz.
 
 Her adımda hangi dosyanın hangi bölümüne ne uygulanacağını açıkla. Kod ürettiğinde değiştirdiğin dosyaların yollarını, deneme adımlarını ve beklenen sonucu ver. Görsel veya ses isteniyorsa çıktı ölçüsünü, süresini veya biçimini belirt. Doğrudan üretemediğin bir medya dosyası için uygulanabilir üretim talimatı yaz. Çalıştırdığın testlerle benim denemem gereken kontrolleri açıkça belirt. Yalnızca seçtiğim haftanın görevine odaklan.
 
@@ -13,28 +13,47 @@ Yarışma kuralları
 
 EKİP 1 • Yazılım ve veritabanı
 ÖĞRENCİ 1 • Kayıtlar ve bağlantılar
-Bireysel başvuru, grup ve üye kayıtlarını oluştur. Aktif jüri listesini, kişisel giriş bağlantılarını ve oturumları yönet. Kodlama aşamasında QR kodla girişi ekle. Kayıtları yedekle ve bağlantı kopunca geri yükle.
+Bireysel başvuru, grup ve üye kayıtlarını oluştur. Aktif jüri listesini, kişisel giriş bağlantılarını ve oturumları yönet. Kayıtları yedekle ve geri yükle. QR gösterimini Öğrenci 3 hazırlar.
 
-1. hafta • Kurgusal bireysel ve grup kayıtlarını ortak veriyle aç.
-Deneme • Gruba bir üye eklendiğinde toplam performans sayısı değişmez.
+Hazır olan
+Kişisel bağlantıyla giriş, ad onayı, oturum, oy kaydı ve bağlantı kopunca taslağın geri gelmesi çalışıyor. Bunları yeniden yazma.
 
-2. hafta • Kişisel giriş, oturum ve oy saklamayı bağla.
-Deneme • Bağlanan üyenin kimliği doğru görünür, boş kart oy sayılmaz.
+Çalışma dosyalarım
+backend/kayitlar.mjs (yeni), test/. backend/yarisma.mjs ortak dosyadır. Bağlantı satırlarını Öğrenci 2 ve teknik koordinatörle ekle.
 
-3. hafta • Bağlantı koptuğunda oturumu ve taslağı yükle.
-Deneme • Kayıtlı seçimler ve kalan süre geri gelir.
+Birlikte karar
+Öğrenci 3 ile kayıt formunun alanlarını koddan önce yazın.
 
-4. hafta • Prova verisini yedekle ve ayrı kopyaya geri yükle.
-Deneme • Oy sayıları ve toplamlar ilk sürümle eşleşir.
+1. hafta • Oylama provasını çalıştır. Kayıt alanlarını Öğrenci 3 ile yaz. Adı girilen boş bir kurgusal yarışma kuran sunucu işlemini ekle.
+Deneme • Boş ad reddedilir, geçerli adla yarışma bir kez oluşur.
+
+2. hafta • Yarışmacı, grup üyesi ve jüri ekleme, düzenleme, silme işlemlerini ekle.
+Deneme • Gruba bir üye eklendiğinde toplam performans sayısı değişmez. İlk performanstan sonra kayıtlar kilitlidir.
+
+3. hafta • Yarışmanın yedeğini alan ve ayrı bir yerel kopyaya geri yükleyen komutu yaz.
+Deneme • Oy sayıları ve toplamlar ilk sürümle eşleşir. Yedekte giriş anahtarı bulunmaz.
+
+4. hafta • Tam provada yedek al, geri yükle ve bulunan hataları düzelt.
+Deneme • Telefon yeniden bağlanınca aynı tur ve kaydedilen seçimler geri gelir.
 
 Örnek istem (ilgili haftada kullan)
-“Ortak projede bireysel ve grup kaydını destekle. Her grubu tek performans olarak sakla. Üyelerin adlarını ve sınıflarını koru. İki örnek kayıtla sayfayı yenileyip verilerin geri geldiğini göster.”
+“backend/yarisma.mjs içindeki reji işlemlerini incele. Yarışmaya kurgusal bir grup ve üyelerini ekleyen sunucu işlemini backend/kayitlar.mjs dosyasında yaz. Her grubu tek performans olarak sakla. Mevcut SQL kurallarını kullan ve test ekle.”
 
 Rol kontrolü
 Bir gruba yeni üye ekle. Yarışmacı sayısı sabit kalmalı. Telefon yeniden bağlanınca aynı tur ve kaydedilen seçimler geri gelmeli.
 
 Ekip teslimi
 Çalışan bir örnek turu, puan hesaplarını ve veri yedeğini teslim edin. Ekip 2 ile oy kaydını, Ekip 4 ile sahneye giden bilgileri kontrol edin.
+
+Dikkat edeceklerim
+• Depo herkese açıktır. Gerçek ad, sınıf, parola, anahtar veya jüri bağlantısını depoya ve yapay zekâ sohbetine yazmam. Böyle bir bilgi görürsen kullanma, beni uyar.
+• Yalnızca kendi çalışma dosyalarımı değiştiririm. main.tsx, contest.ts, style.css, package.json ve backend/yarisma.mjs ortaktır. Gereken değişikliği önce teknik koordinatöre öneririm.
+• Uygulanmış veritabanı dosyalarını değiştirmem. Gerçek Supabase projesine bağlanmam. Yerel oylama provasını kullanırım.
+• Puanları ve yıldızı veren üyeyi sahneye göndermem.
+• Kod gönderiyorsam npm run build ve npm test sonucuna bakarım. Testi geçirmek için testi silmem veya gevşetmem.
+• Ne yaptığını açıklayamadığım kodu göndermem. Anlamadığım bölümü sana sorarım.
+• Kullanım izni olmayan görsel, yazı tipi veya sesi eklemem.
+• Renk ve logo için ekip/04-Marka-Rehberi.txt dosyasına uyarım. Kaplan logosunu yeniden çizmem ve değiştirmem.
 
 Şu anda çalıştığım hafta → [1, 2, 3 veya 4 yaz]
 Mevcut durum ve dosyalar → [son çalışan sürüm, ekler veya yapılan değişiklik]
