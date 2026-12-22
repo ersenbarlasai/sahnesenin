@@ -22,7 +22,7 @@ export interface Demo {
   setup?: string[];
 }
 
-export function details(entry: Entry) {
+export function details(entry: Omit<Entry, 'id'>) {
   const type = entry.type === 'group' ? 'Grup' : 'Bireysel · ' + entry.members[0].class;
   return type + ' · ' + categories[entry.category];
 }

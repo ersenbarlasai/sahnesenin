@@ -4,16 +4,23 @@ Takip tablosunu yalnızca ekibin erişebildiği bir belgeye aktarın. İsimleri 
 
 SAHNE SENİN KAPLAN | BİR AYLIK ÇALIŞMA PAKETİ
 
+Öğretmenler başlamadan önce
+• Oylama provasını içeren son sürümün development dalında olduğunu kontrol eder.
+• GitHub'da main ve development için dal koruması açar. Öğrencilere yazma daveti gönderir.
+• Kullanılacak yapay zekâ araçlarını seçer. Yaş sınırını ve veli izni koşullarını kontrol eder.
+• Bilgisayarlara Node.js 24 LTS ve GitHub Desktop kurar.
+
 İlk buluşmada
 1. Kulüp danışmanı her öğrenciyi bir role atar. Takip tablosundaki öğrenci numaralarını adlarla eşleştirir ve 4 haftanın tarihlerini yazar. Ekipler aynı tabloyu günceller.
 2. Teknik koordinatör başlangıç sürümünü ve çalıştırma komutunu belirler. Kod ekibine ortak GitHub deposunu, görsel ve ses ekibine Drive klasörünü gösterir. Önerilen düzen budur. Başka bir ortak çalışma ortamında da aynı adımları uygulayabilirsiniz.
 3. Her öğrenci kendi numaralı metnini, 02-Ornek-Veri.json dosyasını ve ilgili güncel dosyaları alır. Her görev dosyasının içinde ortak talimat da var.
-4. İlk hafta bir grup seçin. Üç ekranda da Ritim Ekibi ve Dans görünmeli. Gerçek jüri kadrosu daha sonra belirlenecek.
+4. İlk hafta bir grup seçin. Üç ekranda da Ritim Ekibi ve Dans görünmeli. Ardından README dosyasındaki oylama provasını bir kez tamamlayın. Jüri girişi, oy kaydı ve süre hazırdır. Gerçek jüri kadrosu daha sonra belirlenecek.
 
 Her çalışmada
 • GitHub Desktop kullanıyorsanız önce Fetch origin ile güncellemeleri alın. Kendi görev dalınıza geçin ve development dalındaki son onaylı değişiklikleri kendi dalınıza birleştirin.
-• ChatGPT, Gemini veya Claude içindeki yeni konuşmaya görev metninizi, örnek veriyi ve çalıştığınız haftayı verin. Tarayıcıda ilgili dosyaları ekleyin veya içeriğini yapıştırın. Yeni sohbete geçerken son çalışan sürümü ve açık sorunu da aktarın.
+• Öğretmeninizin onayladığı yapay zekâ aracında yeni bir konuşmaya görev metninizi, örnek veriyi ve çalıştığınız haftayı verin. Tarayıcıda ilgili dosyaları ekleyin veya içeriğini yapıştırın. Yeni sohbete geçerken son çalışan sürümü ve açık sorunu da aktarın.
 • Tek değişikliği deneyin. Sorun varsa cihazı, deneme adımlarını, beklenen sonucu ve gözlemi gönderin. Çıktı dosyalarını kendi kopyanıza uygulayın. Gizli anahtarlar ve gerçek katılım bağlantıları yerine örnek değerler kullanın.
+• Kod göndermeden önce npm run build ve npm test çalıştırın. Hata varsa önce onu düzeltin.
 • Kod için değişiklikleri kaydedin (Commit), gönderin (Push) ve development dalına birleştirme isteği açın (Pull Request). Medyayı kendi ekip klasörünüze yükleyin. Takip tablosuna dosya bağlantısını ve deneme sonucunu yazın.
 • Durumları şu sırayla güncelleyin. Bekliyor → Çalışılıyor → Testte → Onaylandı. Eksik varsa Düzeltilecek durumunu seçin ve tekrar sınayın. Öğretmen onaylı son sürüm sonraki çalışmanın başlangıcıdır.
 

@@ -1,5 +1,5 @@
 Sahne Senin Kaplan • Ortak çalışma talimatı
-Bu proje 8 öğrenci ve 2 öğretmenle, 4 haftada geliştirilecek. Ortak kural dosyamız ve en son öğretmen onaylı proje sürümü tüm ekiplerde geçerlidir. ChatGPT, Gemini veya Claude kullanıyoruz. Kendi rolümün bu haftaki işini tek bir küçük adımla başlat. Önce ilgili dosyaları ve test için gerekli girdileri belirt. Bir dosyayı göremiyorsan iste. Mevcut projedeki araçları, adlandırmayı ve veri alanlarını koru. Ortak alanlarda gereken değişiklikleri teknik koordinatör için ayrı öneri olarak yaz.
+Bu proje 8 öğrenci ve 2 öğretmenle, 4 haftada geliştirilecek. Ortak kural dosyamız ve en son öğretmen onaylı proje sürümü tüm ekiplerde geçerlidir. Yalnızca öğretmenimin onayladığı yapay zekâ aracını kullanıyorum. Kendi rolümün bu haftaki işini tek bir küçük adımla başlat. Önce ilgili dosyaları ve test için gerekli girdileri belirt. Bir dosyayı göremiyorsan iste. Mevcut projedeki araçları, adlandırmayı ve veri alanlarını koru. Ortak alanlarda gereken değişiklikleri teknik koordinatör için ayrı öneri olarak yaz.
 
 Her adımda hangi dosyanın hangi bölümüne ne uygulanacağını açıkla. Kod ürettiğinde değiştirdiğin dosyaların yollarını, deneme adımlarını ve beklenen sonucu ver. Görsel veya ses isteniyorsa çıktı ölçüsünü, süresini veya biçimini belirt. Doğrudan üretemediğin bir medya dosyası için uygulanabilir üretim talimatı yaz. Çalıştırdığın testlerle benim denemem gereken kontrolleri açıkça belirt. Yalnızca seçtiğim haftanın görevine odaklan.
 
@@ -14,6 +14,15 @@ Yarışma kuralları
 EKİP 4 • Animasyon, ses ve sahne yazılımı
 ÖĞRENCİ 8 • Müzik ve ses efektleri
 Yapay zekâyla jenerik, yarışmacı girişi, bekleme, oylama, geri sayım, Altın Yıldız, final gerilimi, derece açıklamaları, kutlama ve kapanış seslerini hazırla. Ses seviyelerini dengeli tut.
+
+Hazır olan
+Ses işi henüz başlamadı. Uygulama şu anda ses çalmıyor.
+
+Çalışma dosyalarım
+public/ses/. Ham dosyalar ekip Drive klasöründe kalır.
+
+Birlikte karar
+Öğrenci 7 ile her sesin hangi olayda başlayıp biteceğini kararlaştırın. Sesleri sahneye Öğrenci 7 bağlar.
 
 1. hafta • Jenerik, giriş, bekleme, oylama ve final için ses planı ve örnek hazırla.
 Deneme • Her sesin hangi olayla başlayıp biteceği belli olur.
@@ -33,8 +42,20 @@ Deneme • Tüm efektler görüntüyle uyumlu başlar ve zamanında durur.
 Rol kontrolü
 Kronometreyle üç açıklamayı izle. Sesler doğru dereceyle başlamalı. Birinciliği iki kişi paylaşırsa kutlama müziği bir kez çalmalı.
 
+Depoya ekleme
+Yalnızca seçilen, küçültülmüş son sürümü ekle. Sesleri MP3 olarak ver.
+
 Ekip teslimi
 Her animasyonun ve sesin dosyasını, hangi komutla başlayıp biteceğini gösteren listeyle teslim edin. Ekip 1 ve 3 ile projeksiyonda prova yapın.
+
+Dikkat edeceklerim
+• Depo herkese açıktır. Gerçek ad, sınıf, parola, anahtar veya jüri bağlantısını depoya ve yapay zekâ sohbetine yazmam. Böyle bir bilgi görürsen kullanma, beni uyar.
+• Yalnızca kendi çalışma dosyalarımı değiştiririm. main.tsx, contest.ts, style.css, package.json ve backend/yarisma.mjs ortaktır. Gereken değişikliği önce teknik koordinatöre öneririm.
+• Uygulanmış veritabanı dosyalarını değiştirmem. Gerçek Supabase projesine bağlanmam. Yerel oylama provasını kullanırım.
+• Puanları ve yıldızı veren üyeyi sahneye göndermem.
+• Kod gönderiyorsam npm run build ve npm test sonucuna bakarım. Testi geçirmek için testi silmem veya gevşetmem.
+• Ne yaptığını açıklayamadığım kodu göndermem. Anlamadığım bölümü sana sorarım.
+• Kullanım izni olmayan görsel, yazı tipi veya sesi eklemem.
 
 Şu anda çalıştığım hafta → [1, 2, 3 veya 4 yaz]
 Mevcut durum ve dosyalar → [son çalışan sürüm, ekler veya yapılan değişiklik]
