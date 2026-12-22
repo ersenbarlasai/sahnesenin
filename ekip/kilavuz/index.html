@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Öğrenci geliştirme kılavuzu</title>
+<meta name="claude:search" content="Sahne Senin Kaplan kulüp projesinde çalışan öğrenciler için adım adım geliştirme kılavuzu. Kurulum, GitHub Desktop, yapay zekâ ile çalışma, deneme, gönderme ve sık karşılaşılan sorunlar sırayla anlatılır. Mor ve turuncu, telefonda okunabilen ve yazdırılabilen bir rehber.">
+<style>
+:root{color-scheme:light;--ink:#231f20;--siyah:#231f20;--orange:#f36c21;--soft:#f4f0ec;--line:#d9d2cc;--ok:#17633f;--bad:#a3182f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16.5px/1.55 "Segoe UI",system-ui,sans-serif}
+header,section,footer{padding:28px max(5vw,16px)}
+header>*,section>*,footer>*{max-width:760px;margin-inline:auto}
+header{background:var(--siyah);color:#fff}
+h1{font-size:clamp(32px,7vw,46px);line-height:1.08;margin-block:6px 12px}
+h2{font-size:27px;line-height:1.15;margin-block:0 10px;color:var(--siyah)}
+h3{font-size:19px;margin-block:22px 6px}
+p{margin-block:8px}
+section{border-top:1px solid var(--line)}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center;margin-block:20px;text-align:center}
+.logo{height:56px;display:block;margin:0 0 14px}
+.flow div{background:#fff;color:var(--ink);border-radius:10px;padding:12px 6px;font-size:14px;line-height:1.35}
+.flow b{display:block;font-size:16px;color:var(--siyah)}
+.flow span{font-size:24px;color:var(--orange)}
+ol{padding:0;list-style:none;counter-reset:n;margin-block:12px}
+ol>li{counter-increment:n;position:relative;padding:0 0 14px 44px;break-inside:avoid}
+ol>li::before{content:counter(n);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--siyah);color:#fff;font-weight:700;display:grid;place-items:center;font-size:15px}
+ul{padding-left:22px;margin-block:8px}li{margin-block:3px}
+kbd,code{font:600 .92em Consolas,Menlo,monospace;background:var(--soft);border-radius:5px;padding:2px 6px;overflow-wrap:anywhere}
+kbd{display:inline-block;line-height:1.3;font-family:inherit;border:1px solid var(--line)}
+pre{background:var(--siyah);color:#fff;border-radius:9px;padding:11px 14px;margin-block:8px;font:600 15px/1.5 Consolas,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;break-inside:avoid}
+.box{border-radius:10px;padding:12px 16px;margin-block:14px;break-inside:avoid}
+.warn{background:#fdecee;color:#6d1020}.good{background:#e6f4ec;color:#0f4a2e}.tip{background:#fff1dc;color:#5b3300}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-block:12px}
+td,th{text-align:left;padding:7px 8px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}tr{break-inside:avoid}
+.pr{border:1px solid var(--line);border-radius:10px;padding:12px;margin-block:10px;break-inside:avoid;font-size:15px}
+.pr i{font-style:normal;border:1px solid var(--line);border-radius:7px;padding:4px 9px;display:inline-block;margin:3px 2px;background:#fff}
+.pr .y{border:2px solid var(--ok)}.pr .x{border:2px solid var(--bad);text-decoration:line-through}
+h2,h3{break-after:avoid}
+footer{background:var(--siyah);color:#fff}
+@page{size:A5;margin:11mm 11mm 12mm}
+@media print{
+ body{font-size:10.6pt;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ header,section,footer{padding:0}
+ header{padding:7mm;border-radius:4mm}header h1{font-size:25pt}
+ section{border:0;break-before:page}section.go{break-before:auto;margin-top:7mm}
+ h2{font-size:17pt}h3{font-size:12.5pt}pre,table,.pr{font-size:9.8pt}
+ header{padding-block:20px!important}.logo{height:42px;margin-bottom:8px}.tight li{padding-bottom:4px}.tight h3{margin-top:12px}.tight .box{margin-block:8px}td,th{padding-block:4px}.new{break-before:page;margin-top:0}
+ .flow div{font-size:8.6pt}.flow b{font-size:10.5pt}
+ ol>li{padding-bottom:8px}
+ footer{padding:6mm;border-radius:4mm;margin-top:6mm;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+<img class="logo" src="../../public/marka/kaplan-logo-koyu-zemin.png" alt="Kaplan">
+<p>Sahne Senin Kaplan · Yapay zekâ kulübü</p>
+<h1>Öğrenci geliştirme kılavuzu</h1>
+<p>Daha önce hiç kod yazmadıysan da bu adımlarla ilerleyebilirsin. Sırayı bozma, takıldığın yerde dur ve sor.</p>
+<div class="flow">
+<div><b>Kendi dalın</b>Sen burada çalışırsın</div><span>→</span>
+<div><b>development</b>Öğretmen inceler, işler birleşir</div><span>→</span>
+<div><b>main</b>Canlı site, yalnızca öğretmen</div>
+</div>
+</header>
+
+<section class="go">
+<h2>Beş altın kural</h2>
+<ol>
+<li><b>Yalnızca kendi dalında çalış.</b> Dal, projenin sana ait çalışma kopyasıdır.</li>
+<li><b>Her seferinde tek küçük iş yap.</b> Dene, gönder, sonra yenisine geç.</li>
+<li><b>Pull Request hedefi her zaman <code>development</code>.</b> Hiçbir zaman <code>main</code> değil.</li>
+<li><b>Gerçek bilgi yazma.</b> Depoyu herkes görebilir. Gerçek ad, sınıf, telefon, parola ve jüri bağlantısı koda, yapay zekâya ve WhatsApp'a yazılmaz.</li>
+<li><b>Hata görünce tahminle düğmelere basma.</b> Ekran görüntüsü al ve sor. Kendi dalında yaptığın bir hata canlı siteyi bozmaz.</li>
+</ol>
+</section>
+
+<section>
+<h2>Görevin ve dalın</h2>
+<p>Öğretmenin sana 1 ile 8 arasında bir numara verir. Dal adını olduğu gibi kullan, yeni dal açma.</p>
+<table>
+<tr><th>No</th><th>Görev</th><th>Dalın</th><th>Çalıştığın yer</th></tr>
+<tr><td>1</td><td>Kayıtlar</td><td><code>database</code></td><td>backend/kayitlar.mjs, test/</td></tr>
+<tr><td>2</td><td>Puanlama</td><td><code>scoring</code></td><td>backend/yildiz.mjs, test/</td></tr>
+<tr><td>3</td><td>Yönetim</td><td><code>admin</code></td><td>frontend/admin/</td></tr>
+<tr><td>4</td><td>Mobil jüri</td><td><code>jury</code></td><td>frontend/jury/</td></tr>
+<tr><td>5</td><td>Logo</td><td><code>design</code></td><td>public/kimlik/</td></tr>
+<tr><td>6</td><td>Sahne görselleri</td><td><code>backgrounds</code></td><td>public/sahneler/</td></tr>
+<tr><td>7</td><td>Animasyon</td><td><code>stage</code></td><td>frontend/stage/</td></tr>
+<tr><td>8</td><td>Ses</td><td><code>audio</code></td><td>public/ses/</td></tr>
+</table>
+<p>Haftalık işin proje klasöründe, <code>ekip/Gorevler/</code> içinde kendi numaranla yazılı. Örneğin 4 numara için <code>Ogrenci-4.txt</code>.</p>
+<div class="box tip">Tablodaki yer henüz yoksa ilk dosyanı eklerken sen oluşturursun. Buranın dışında bir dosya değişecekse önce teknik koordinatöre sor.</div>
+<h3>Kısa sözlük</h3>
+<table>
+<tr><td><b>Depo</b></td><td>Projenin GitHub'daki ortak klasörü</td></tr>
+<tr><td><b>Clone</b></td><td>Depoyu bilgisayarına indirmek</td></tr>
+<tr><td><b>Commit</b></td><td>Değişikliğini kısa bir açıklamayla kaydetmek</td></tr>
+<tr><td><b>Push</b></td><td>Kaydettiğini GitHub'a göndermek</td></tr>
+<tr><td><b>Pull Request</b></td><td>"İşim hazır, inceler misiniz?" isteği</td></tr>
+<tr><td><b>Merge</b></td><td>Değişiklikleri birleştirmek</td></tr>
+</table>
+</section>
+
+<section>
+<h2>Bölüm 1 · İlk kurulum</h2>
+<p>Bunları yalnızca bir kez yaparsın.</p>
+<h3>A. GitHub hesabı</h3>
+<ol>
+<li><b>github.com</b> adresinde hesap aç. Kullanıcı adında gerçek adını ve soyadını kullanma.</li>
+<li>Kullanıcı adını öğretmenine <b>özelden</b> gönder.</li>
+<li>GitHub'da <kbd>Settings</kbd> → <kbd>Emails</kbd> bölümünde <kbd>Keep my email addresses private</kbd> ayarını aç. Orada görünen <code>...@users.noreply.github.com</code> adresini kopyala.</li>
+<li>E-postana gelen davette <kbd>Accept invitation</kbd> düğmesine bas. Davet 7 gün içinde kabul edilmezse öğretmeninden yenisini iste.</li>
+</ol>
+<h3>B. Programlar</h3>
+<ol>
+<li><b>nodejs.org</b> adresinden <b>24 LTS</b> sürümünü indir ve kur. Daha yeni görünen sürümleri seçme.</li>
+<li><b>desktop.github.com</b> adresinden GitHub Desktop'ı kur ve hesabınla giriş yap.</li>
+<li><b>code.visualstudio.com</b> adresinden Visual Studio Code'u kur. Dosyaları bununla açacaksın.</li>
+<li>GitHub Desktop'ta <kbd>File</kbd> → <kbd>Options</kbd> → <kbd>Git</kbd> bölümünü aç. <b>Name</b> alanına kullanıcı adını, <b>Email</b> alanına kopyaladığın noreply adresini yaz.</li>
+<li>Aynı pencerede <kbd>Integrations</kbd> bölümünde <b>Shell</b> için <kbd>Command Prompt</kbd> seç ve kaydet.</li>
+</ol>
+<div class="box tip"><b>Mac kullanıyorsan</b> Options yerine Settings yazar. Shell için Terminal'i seç.</div>
+<h3>C. Projeyi indir</h3>
+<ol>
+<li>GitHub Desktop'ta <kbd>File</kbd> → <kbd>Clone repository</kbd> → <kbd>URL</kbd> sekmesini aç.</li>
+<li>Şu adresi yapıştır ve <kbd>Clone</kbd> düğmesine bas:<pre>https://github.com/ersenbarlasai/sahnesenin</pre></li>
+<li>Üstteki <kbd>Current branch</kbd> düğmesine bas ve <b>kendi dalını</b> seç. Dalın <code>origin/</code> ile başlıyor olabilir, sorun değil.</li>
+<li><kbd>Repository</kbd> → <kbd>Open in Command Prompt</kbd> seç. Siyah bir pencere açılır. Sırayla yaz, her satırdan sonra Enter'a bas:<pre>node -v
+npm ci</pre></li>
+</ol>
+<div class="box good"><b>Doğru sonuç:</b> İlk satırda <code>v24</code> ile başlayan bir sayı görünür. İkincisi biraz sürer ve <code>found 0 vulnerabilities</code> benzeri bir yazıyla biter. Sarı <code>warn</code> satırları hata değildir.</div>
+</section>
+
+<section class="tight">
+<h2>Bölüm 2 · Uygulamayı çalıştır</h2>
+<ol>
+<li>Aynı siyah pencereye yaz:<pre>npm run dev</pre>Pencereyi açık bırak. Kapatırsan uygulama durur.</li>
+<li>Chrome'da yönetimi aç:<pre>http://127.0.0.1:5173/admin</pre></li>
+<li>Yeni sekmelerde sonu <code>/juri</code> ve <code>/sahne</code> olan adresleri aç. Üçünde de <b>Ritim Ekibi</b> görünmeli.</li>
+</ol>
+<h3>Oylama provasını bir kez tamamla</h3>
+<ol>
+<li>Yönetimde <kbd>Oylama provasını kur</kbd> düğmesine bas.</li>
+<li>Üç jüri için de sırayla <kbd>Bağlantı oluştur</kbd> ve <kbd>Kopyala</kbd> de. Her bağlantıyı <b>ayrı bir yerde</b> aç: birini Chrome'da, birini Chrome gizli pencerede, birini Edge'de. İki gizli pencere aynı kişi sayılır.</li>
+<li>Her birinde <kbd>Evet, benim</kbd> de.</li>
+<li>Yönetimde Ritim Ekibi için <kbd>Başlat</kbd> de. Jüri kartlarını doldurup <kbd>Kartı gönder</kbd> de.</li>
+<li>Yönetimde <kbd>Performansı bitir</kbd> de.</li>
+</ol>
+<div class="box good"><b>Doğru sonuç:</b> Üç kart da kaydedilince yönetimde grubun puanı, sahnede "Birazdan sahnede" yazısı görünür.</div>
+<p>Durdurmak için siyah pencerede <kbd>Ctrl</kbd> + <kbd>C</kbd> yap. Soru sorarsa <code>E</code> veya <code>Y</code> yazıp Enter'a bas. Deneme oyları silinir, bu normaldir.</p>
+</section>
+
+<section>
+<h2>Bölüm 3 · Her çalışmaya başlarken</h2>
+<p>Bunu <b>her seferinde</b> yap. Atlarsan eski kodun üzerinde çalışırsın.</p>
+<ol>
+<li>Uygulama çalışıyorsa <kbd>Ctrl</kbd> + <kbd>C</kbd> ile durdur.</li>
+<li>GitHub Desktop'ta <kbd>Current branch</kbd> yazısının altında <b>kendi dalının adını</b> gör.</li>
+<li><kbd>Fetch origin</kbd> düğmesine bas. Düğme <kbd>Pull origin</kbd> olursa ona da bas.</li>
+<li><kbd>Branch</kbd> → <kbd>Merge into current branch</kbd> seç. Listeden <code>origin/development</code> dalını bul ve birleştir.</li>
+<li><kbd>Push origin</kbd> görünürse bas.</li>
+<li>Siyah pencerede yaz:<pre>npm ci
+npm run dev</pre></li>
+</ol>
+<div class="box warn"><b>Dikkat:</b> Menüdeki <kbd>Update from main</kbd> seçeneğini kullanma. Bizim güncel dalımız <code>main</code> değil, <code>development</code>.</div>
+<div class="box warn"><b>"Conflict" yazısı çıkarsa</b> çakışma var demektir. <kbd>Abort merge</kbd> seç, ekran görüntüsü al ve teknik koordinatöre yaz. Kendin çözmeye çalışma.</div>
+</section>
+
+<section>
+<h2>Bölüm 4 · Yapay zekâ ile geliştir</h2>
+<p>Yalnızca öğretmeninin onayladığı aracı kullan.</p>
+<ol>
+<li><kbd>Repository</kbd> → <kbd>Open in Visual Studio Code</kbd> ile projeyi aç.</li>
+<li><code>ekip/Gorevler/</code> içinden kendi dosyanı aç, tamamını kopyala ve yeni bir yapay zekâ sohbetine yapıştır.</li>
+<li>Metindeki üç boşluğu doldur: hangi hafta, mevcut durum, çalışma yöntemi. Sohbeti tarayıcıda kullanıyorsan <b>A</b> yaz.</li>
+<li><code>ekip/02-Ornek-Veri.json</code> dosyasını ve değiştireceğin dosyayı sohbete ekle.</li>
+<li>İşini küçük parçaya böl ve şunu yaz:<pre>Bu haftaki işimin yalnızca ilk küçük adımını yapalım. Hangi dosyayı değiştireceğimi söyle. Dosyanın son hâlini baştan sona tam olarak ver. Ne yaptığını basit cümlelerle anlat. Sonunda nasıl deneyeceğimi yaz.</pre></li>
+<li>Kodu VS Code'da doğru dosyaya yapıştır ve <kbd>Ctrl</kbd> + <kbd>S</kbd> ile kaydet.</li>
+<li>Tarayıcıda üç ekrana da bak. İstediğin değişiklik oldu mu, eskiden çalışan bir şey bozuldu mu?</li>
+</ol>
+<p><b>Hata çıkarsa</b> hata yazısını sohbete yapıştır ve "Bunu en küçük değişiklikle düzelt" de. Üç denemede düzelmezse dur ve eşine veya öğretmenine sor.</p>
+<div class="box warn"><b>Yapay zekâ şunları önerirse uygulama, önce sor:</b>
+<ul><li>Yeni paket kurmak: <code>npm install ...</code></li><li>Bir testi silmek veya değiştirmek</li><li><code>supabase/migrations</code> içindeki dosyalara dokunmak</li><li>Parola veya anahtar yazmak</li><li><code>git push --force</code> gibi zorla gönderme komutları</li></ul></div>
+<div class="box tip"><b>Kendine sor:</b> Bu kodun ne yaptığını eşime iki cümleyle anlatabilir miyim? Cevabın hayırsa yapay zekâdan daha basit anlatmasını iste.</div>
+<div class="box tip"><b>Kaplan markası:</b> Turuncu <code>#F36C21</code>, siyah <code>#231F20</code>, kırık beyaz <code>#FBFAF7</code>. Logolar <code>public/marka/</code> klasöründe. Logoyu yeniden çizme ve yapay zekâya ürettirme. Kurallar: <code>ekip/04-Marka-Rehberi.txt</code></div>
+<h3>Görsel ve ses ekibi: 5, 6 ve 8 numara</h3>
+<ul>
+<li>Bütün denemelerini Drive'daki ekip klasörüne koy. Depoya yalnızca seçilen son sürümü ekle.</li>
+<li>Sahne görselleri 1920 × 1080 WebP, şeffaf logolar PNG veya WebP, sesler MP3 olsun.</li>
+<li>Dosya adında Türkçe harf ve boşluk kullanma. Örnek: <code>dans-zemin.webp</code></li>
+<li>İnternetten bulduğun görsel veya müziği izinsiz kullanma.</li>
+</ul>
+</section>
+
+<section>
+<h2>Bölüm 5 · Kontrol et ve gönder</h2>
+<h3>A. Kontrol</h3>
+<ol>
+<li>Uygulamayı <kbd>Ctrl</kbd> + <kbd>C</kbd> ile durdur ve sırayla yaz:<pre>npm run build
+npm test</pre></li>
+</ol>
+<div class="box good"><b>Doğru sonuç:</b> İlkinde <code>built in</code>, ikincisinde <code>fail 0</code> yazar. <code>error</code> veya <code>fail 1</code> görürsen gönderme, önce düzelt.</div>
+<h3>B. Kaydet ve gönder</h3>
+<ol>
+<li>GitHub Desktop'ta <kbd>Changes</kbd> sekmesini aç. Listede <b>yalnızca kendi dosyaların</b> olmalı.</li>
+<li>Tanımadığın bir dosya varsa yanındaki işareti kaldır ve sor.</li>
+<li>Sol alttaki <b>Summary</b> kutusuna ne yaptığını yaz. Örnek: <code>Yıldız seçme ekranını ekle</code></li>
+<li><kbd>Commit to ...</kbd> düğmesinde kendi dalının adı yazmalı. Doğruysa bas.</li>
+<li>Üstteki <kbd>Push origin</kbd> düğmesine bas.</li>
+</ol>
+<h3 class="new">C. Pull Request aç</h3>
+<ol>
+<li><kbd>Branch</kbd> → <kbd>Create pull request</kbd> seç. Tarayıcı açılır.</li>
+<li><b>En önemli adım:</b> <kbd>base</kbd> kutusu kendiliğinden <code>main</code> gelir. Üzerine bas ve <code>development</code> seç.
+<div class="pr">Yanlış: <i class="x">base: main</i> ← <i>compare: jury</i><br>Doğru: <i class="y">base: development</i> ← <i>compare: jury</i></div></li>
+<li>Açıklama kutusuna bunu yapıştır ve doldur:<pre>Ne değişti:
+Nasıl denedim:
+Sonuç:
+Eşim denedi mi:</pre></li>
+<li><kbd>Create pull request</kbd> düğmesine bas.</li>
+<li>Sayfanın bağlantısını eşine ve teknik koordinatöre gönder. Takip tablosunda durumunu <b>Testte</b> yap.</li>
+</ol>
+</section>
+
+<section>
+<h2>Bölüm 6 · Gönderdikten sonra</h2>
+<ul>
+<li><b>Düzeltme istenirse</b> aynı dalda düzelt, kontrol et, Commit ve Push yap. Pull Request kendiliğinden güncellenir, yenisini açma.</li>
+<li><b>Beklerken</b> yeni bir işe başlama. Aynı dala gönderdiğin her şey açık isteğe eklenir.</li>
+<li><b>Birleştirilince</b> takip tablosunda durumunu <b>Onaylandı</b> yap. Yeni işe Bölüm 3'ten başla.</li>
+</ul>
+<div class="box warn"><b>Bu düğmelere basma:</b>
+<ul><li><kbd>Merge pull request</kbd> · Birleştirmeyi öğretmen yapar.</li><li><kbd>Approve</kbd> · Onayı öğretmen verir. Eşinin işini dene ve sonucu yorum olarak yaz.</li><li><kbd>Delete branch</kbd> · Dalını sonraki haftalarda da kullanacaksın.</li></ul></div>
+
+<h3>Okulun ortak bilgisayarını kullanıyorsan</h3>
+<p>Kalkmadan önce işini Push yap. Sonra GitHub Desktop'ta <kbd>File</kbd> → <kbd>Options</kbd> → <kbd>Accounts</kbd> bölümünden ve tarayıcıdan çıkış yap.</p>
+<h3>Yardım isterken bunu gönder</h3>
+<pre>Numaram ve dalım:
+Yapmak istediğim:
+Yaptığım son adım:
+Beklediğim:
+Gördüğüm: (ekran görüntüsü)</pre>
+<p>Ekran görüntüsünde parola, e-posta veya jüri bağlantısı görünmediğinden emin ol.</p>
+</section>
+
+<section>
+<h2>Sorun çözme</h2>
+<table>
+<tr><th>Gördüğün</th><th>Yapacağın</th></tr>
+<tr><td><code>npm</code> veya <code>node</code> tanınmıyor</td><td>Node.js 24 LTS'yi kur. GitHub Desktop'ı ve siyah pencereyi kapatıp yeniden aç.</td></tr>
+<tr><td>"running scripts is disabled"</td><td>PowerShell açılmış. Bölüm 1 B'deki gibi Command Prompt seç ve pencereyi yeniden aç.</td></tr>
+<tr><td>"Port 5173 is already in use"</td><td>Uygulama başka bir pencerede açık. O pencerede Ctrl + C yap.</td></tr>
+<tr><td>"Cannot find package"</td><td>Uygulamayı durdur, <code>npm ci</code> yaz, sonra yeniden başlat.</td></tr>
+<tr><td><code>npm ci</code> EPERM veya EBUSY diyor</td><td>Uygulama hâlâ çalışıyor. Bütün siyah pencereleri kapatıp yeniden dene.</td></tr>
+<tr><td>Site açılmıyor</td><td><code>npm run dev</code> penceresi açık mı? Adres <code>http</code> ile başlıyor mu?</td></tr>
+<tr><td>Push reddedildi</td><td>Dalını kontrol et. Kendi dalındaysan Fetch origin ve Pull origin yap, yeniden dene. <code>main</code> veya <code>development</code> yazıyorsa dur ve sor.</td></tr>
+<tr><td>Yanlış dalda değişiklik yaptım</td><td>Commit yapma. Current branch'ten kendi dalını seç ve <kbd>Bring my changes</kbd> de.</td></tr>
+<tr><td>Yaptığım her şey bozuldu</td><td>Changes listesinde dosyaya sağ tıkla, <kbd>Discard changes</kbd> de. O dosyada son Commit'ten sonra yaptıkların silinir.</td></tr>
+<tr><td>Pull Request'i <code>main</code> için açtım</td><td>Sayfada başlığın yanındaki <kbd>Edit</kbd> düğmesine bas, base kutusunda <code>development</code> seç.</td></tr>
+<tr><td>Yanlışlıkla gerçek bilgi gönderdim</td><td><b>Hemen öğretmenine haber ver.</b> Silmek yetmez, eski sürümde görünmeye devam eder.</td></tr>
+</table>
+</section>
+
+<section>
+<h2>Her gün için kısa liste</h2>
+<h3>Başlarken</h3>
+<ul><li>Kendi dalımdayım.</li><li>Fetch origin ve varsa Pull origin yaptım.</li><li><code>origin/development</code> dalını kendi dalıma birleştirdim.</li><li><code>npm ci</code>, ardından <code>npm run dev</code> çalıştırdım.</li></ul>
+<h3>Bitirirken</h3>
+<ul><li>Üç ekrana da baktım.</li><li><code>npm run build</code> ve <code>npm test</code> hatasız.</li><li>Yalnızca kendi dosyalarım değişti, gerçek bilgi yok.</li><li>Commit ve Push yaptım.</li><li>Pull Request hedefi <code>development</code>.</li><li>Eşim kendi bilgisayarında denedi.</li><li>Takip tablosunu güncelledim.</li></ul>
+<div class="box good"><b>İlk hafta hedefin:</b> Kurulumu tamamla, oylama provasını bir kez bitir ve görev dosyandaki 1. hafta işinden küçük bir parçayı Pull Request olarak gönder.</div>
+</section>
+<footer><b>Unutma:</b> Hata yapmak öğrenmenin parçası. Sormadan ilerlemek yerine erken sorarsan hepimiz daha hızlı ilerleriz.</footer>
+</body>
+</html>

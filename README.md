@@ -12,7 +12,7 @@ Bu sürümde iki prova vardır. **Ekran provasında** jürinin seçimleri cihazd
 
 ## İlk toplantı
 
-1. [Başlangıç rehberini](ekip/00-Buradan-Baslayin.txt) okuyun. Öğretmeninizden görev numaranızı alın.
+1. [Öğrenci kılavuzunu](ekip/kilavuz/Ogrenci-Kilavuzu.pdf) ve [başlangıç rehberini](ekip/00-Buradan-Baslayin.txt) okuyun. Öğretmeninizden görev numaranızı alın.
 2. [Görev takibi şablonunu](ekip/03-Gorev-Takibi.csv) bir kez ekip içi özel bir tabloya aktarın. Adları ve teslim tarihlerini sadece o kopyaya yazın.
 3. Aşağıdaki görev dosyanızı ve [örnek veriyi](ekip/02-Ornek-Veri.json) açın. Görev dosyasında haftanızı ve çalışma yönteminizi seçin. İlgili dosyaları öğretmeninizin onayladığı yapay zekâ aracıyla paylaşın. [Ortak talimat ve yarışma kuralları](ekip/01-Ortak-Prompt.txt) her görev metninde de bulunur.
 4. Her değişikliği kendi cihazınızda deneyin. Eşiniz aynı denemeyi kendi cihazında tekrarlasın.
@@ -31,6 +31,8 @@ Bu sürümde iki prova vardır. **Ekran provasında** jürinin seçimleri cihazd
 Ortak dosyalar `backend/yarisma.mjs`, `frontend/main.tsx`, `frontend/contest.ts`, `frontend/style.css` ve `package.json` dosyalarıdır. Bunları değiştirmeden önce teknik koordinatöre sorun. Uygulanmış veritabanı geçişlerini değiştirmeyin.
 
 Bağlantılı işlerde ekranla sunucu arasında gidecek alanları koddan önce birlikte yazın. Öğrenci 1 ile 3 kayıtları, 2 ile 4 yıldızı, 2 ile 7 sonuç gösterimini kararlaştırır.
+
+**Marka** · Renkler, logolar ve kullanım kuralları [marka rehberinde](ekip/04-Marka-Rehberi.txt) yazar. Logolar `public/marka/`, renk değişkenleri `frontend/style.css` dosyasının başındadır.
 
 Yeni klasörleri ilk dosyanızı eklerken oluşturun. Ham medya dosyalarını ekip içinde saklayın. Depoya yalnızca yayımlanmasına izin verilen, uygulamaya hazır dosyaları ekleyin.
 
@@ -51,7 +53,7 @@ npm run dev
 2. Üye bağlantıyı açıp adını onaylar. Bağlantı 7 gün geçerlidir. **Yeni bağlantı** veya **İptal et** eski oturumu kapatır.
 3. Yönetimde **Başlat**, performans bitince **Performansı bitir** deyin. 30 saniye dolunca tam kartlar otomatik kaydedilir. Eksik kart varsa ek süre verin.
 
-Tek bilgisayarda birden çok jüriyi denemek için her bağlantıyı ayrı bir gizli pencerede veya tarayıcı profilinde açın. Yerel sunucu oyları bellekte tutar. Yeniden başlatınca silinir.
+Tek bilgisayarda birden çok jüriyi denemek için her bağlantıyı ayrı bir tarayıcıda veya tarayıcı profilinde açın. Örneğin Chrome, Chrome gizli pencere ve Edge kullanın. Aynı tarayıcının iki gizli penceresi tek oturum sayılır. Yerel sunucu oyları bellekte tutar. Yeniden başlatınca silinir.
 
 Testler bulut hesabı istemez. Veritabanı kuralları bilgisayarda çalışır.
 

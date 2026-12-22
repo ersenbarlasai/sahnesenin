@@ -13,18 +13,18 @@ Yarışma kuralları
 
 EKİP 3 • Görsel kimlik ve sahne tasarımı
 ÖĞRENCİ 5 • Logo ve görsel kimlik
-Yapay zekâ desteğiyle yarışma logosunu, kaplan maskotunu, kategori ikonlarını, Altın Yıldız ve derece sembollerini üret. Renkleri ve yazı tiplerini seç. Afiş ile sosyal medya duyurusunu hazırla.
+Yapay zekâ desteğiyle yarışma logosunu, kaplan maskotunu, kategori ikonlarını, Altın Yıldız ve derece sembollerini üret. Kaplan marka renklerini ve logosunu kullan. Afiş ile sosyal medya duyurusunu hazırla.
 
 Hazır olan
-Tasarım işi henüz başlamadı. Uygulamada tek bir mikrofonlu arka plan ve yazıyla hazırlanmış başlık var.
+Kaplan logoları public/marka/ klasöründe, renkler ve kurallar ekip/04-Marka-Rehberi.txt dosyasında. Uygulama bu renkleri kullanıyor. Yarışmanın kendi logosu, maskotu ve ikonları henüz yok.
 
 Çalışma dosyalarım
 public/kimlik/. Ham dosyalar ekip Drive klasöründe kalır.
 
 Birlikte karar
-Öğrenci 6 ile renkleri, Öğrenci 7 ile dosya adlarını ve ölçülerini kararlaştırın.
+Öğrenci 6 ile marka renklerinin sahnedeki kullanımını, Öğrenci 7 ile dosya adlarını ve ölçülerini kararlaştırın.
 
-1. hafta • Logo, kaplan figürü ve renk önerilerini hazırla.
+1. hafta • Marka renkleriyle yarışma logosu ve kaplan maskotu önerilerini hazırla.
 Deneme • Ekip telefon ve sahne için ortak bir sürüm seçer.
 
 2. hafta • Kategorilerin ikonlarını ve ortak yazı biçimini ver.
@@ -37,10 +37,10 @@ Deneme • Şeffaf zeminlerde istenmeyen kenarlık görülmez.
 Deneme • Dosya adları ve son sürümler ortak klasörde belirgindir.
 
 Örnek istem (ilgili haftada kullan)
-“Sahne Senin Kaplan için koyu mor, siyah, altın ve turuncu renklerle özgün bir kaplan amblemi tasarla. Küçük telefon ekranında seçilebilen sade bir siluet kullan. Şeffaf zeminde üç alternatif sun.”
+“Sahne Senin Kaplan yarışması için turuncu #F36C21, siyah #231F20 ve kırık beyaz #FBFAF7 renkleriyle sahneye çıkan bir kaplan maskotu tasarla. Okulun mevcut kaplan logosunu kopyalama. Küçük telefon ekranında seçilebilen sade bir siluet kullan. Şeffaf zeminde üç alternatif sun.”
 
 Rol kontrolü
-Amblemi telefon ve projeksiyonda dene. Küçük boyutta kaplanın yüzü, büyük ekranda Türkçe karakterler net görünmeli.
+Maskotu ve yarışma logosunu telefon ve projeksiyonda dene. Küçük boyutta kaplanın yüzü, büyük ekranda Türkçe karakterler net görünmeli.
 
 Depoya ekleme
 Yalnızca seçilen, küçültülmüş son sürümü ekle. Sahne görsellerini ve büyük resimleri WebP, şeffaf logoları PNG veya WebP olarak ver.
@@ -56,6 +56,7 @@ Dikkat edeceklerim
 • Kod gönderiyorsam npm run build ve npm test sonucuna bakarım. Testi geçirmek için testi silmem veya gevşetmem.
 • Ne yaptığını açıklayamadığım kodu göndermem. Anlamadığım bölümü sana sorarım.
 • Kullanım izni olmayan görsel, yazı tipi veya sesi eklemem.
+• Renk ve logo için ekip/04-Marka-Rehberi.txt dosyasına uyarım. Kaplan logosunu yeniden çizmem ve değiştirmem.
 
 Şu anda çalıştığım hafta → [1, 2, 3 veya 4 yaz]
 Mevcut durum ve dosyalar → [son çalışan sürüm, ekler veya yapılan değişiklik]
