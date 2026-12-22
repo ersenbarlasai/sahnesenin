@@ -79,7 +79,7 @@ function App() {
     : screen === 'juri' || !data?.canManage ? 'juri' : 'yonetim';
   return <>
     {role !== 'sahne' && <header>
-      <b>Sahne Senin <em>Kaplan</em></b>
+      <b><img src="/marka/kaplan-amblem.png" alt=""/><span>Sahne Senin <em>Kaplan</em></span></b>
       <nav>
         {data?.canManage && <a href="/admin" aria-current={role === 'yonetim'}>Yönetim</a>}
         <a href="/juri" target={role === 'yonetim' ? '_blank' : '_self'} aria-current={role === 'juri'}>Jüri</a>

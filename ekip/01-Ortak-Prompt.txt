@@ -19,6 +19,7 @@ Dikkat edeceklerim
 • Kod gönderiyorsam npm run build ve npm test sonucuna bakarım. Testi geçirmek için testi silmem veya gevşetmem.
 • Ne yaptığını açıklayamadığım kodu göndermem. Anlamadığım bölümü sana sorarım.
 • Kullanım izni olmayan görsel, yazı tipi veya sesi eklemem.
+• Renk ve logo için ekip/04-Marka-Rehberi.txt dosyasına uyarım. Kaplan logosunu yeniden çizmem ve değiştirmem.
 
 Çalışma yöntemim → [A veya B seç]
 A • Tarayıcı üzerinden ilerliyorum. Proje dosyasına doğrudan erişimin yoksa benden güncel dosyayı iste. Kod görevinde dosya yolunu, değiştireceğim bölümü ve yeni içeriği ayrı göster. Görsel veya ses görevinde kullanacağım üretim istemini ve dosya ayarlarını ver.

@@ -1,0 +1,31 @@
+KAPLAN MARKA REHBERİ | Kısa kullanım
+
+Uygulama, sahne, afiş ve duyurular aynı görünümü kullanır. Renk ve logo için bu dosyaya bakın.
+
+Renkler
+• Kaplan turuncusu  #F36C21  Düğme, vurgu, seçili puan, sahne ışığı
+• Kaplan siyahı     #231F20  Zemin, açık zeminde yazı, turuncu üzerinde yazı
+• Kırık beyaz       #FBFAF7  Koyu zeminde yazı, açık zemin
+• Beyaz             #FFFFFF  Logonun içindeki beyaz bölümler
+Yeşil yalnızca "oy kaydedildi", kırmızı yalnızca "hata" anlamında kullanılır. Mor ve altın sarısı kullanılmaz.
+Turuncu üzerine beyaz küçük yazı koymayın, zor okunur. Siyah yazı kullanın.
+
+Kodda renk
+Renkler frontend/style.css dosyasının başında tanımlıdır. Renk kodu yazmak yerine adını kullanın.
+var(--turuncu)  var(--siyah)  var(--beyaz)  var(--yuzey)  var(--cizgi)  var(--soluk)
+
+Logolar (public/marka/)
+• kaplan-amblem.png                    Yalnızca kaplan başı. Küçük alanlar ve tarayıcı sekmesi
+• kaplan-logo-koyu-zemin.png           Beyaz yazılı logo. Uygulama ve sahne
+• kaplan-logo-acik-zemin.png           Siyah yazılı logo. Beyaz sayfa ve afiş
+• kaplan-okullari-logo-acik-zemin.png  "Kaplan Okulları" yazılı logo. Resmî duyuru ve afiş
+
+Logo kuralları
+• Logoyu yeniden çizmeyin, yapay zekâya ürettirmeyin, rengini ve oranını değiştirmeyin.
+• Logonun çevresinde en az bir kulak genişliği boşluk bırakın.
+• Kalabalık veya parlak görselin üzerine koymayın.
+• Yarışma için üretilen maskot ve ikonlar logonun yerine geçmez, yanında kullanılır.
+
+Yazı tipi
+Kaplan'ın kurumsal yazı tipi Panton'dur. Lisanslı olduğu için dosyası bu açık depoya yüklenmez.
+Uygulamada cihazın kendi yazı tipi kullanılır. Afişte Panton gerekiyorsa öğretmeninize sorun.
