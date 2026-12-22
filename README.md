@@ -14,19 +14,23 @@ Bu sürümde iki prova vardır. **Ekran provasında** jürinin seçimleri cihazd
 
 1. [Başlangıç rehberini](ekip/00-Buradan-Baslayin.txt) okuyun. Öğretmeninizden görev numaranızı alın.
 2. [Görev takibi şablonunu](ekip/03-Gorev-Takibi.csv) bir kez ekip içi özel bir tabloya aktarın. Adları ve teslim tarihlerini sadece o kopyaya yazın.
-3. Aşağıdaki görev dosyanızı ve [örnek veriyi](ekip/02-Ornek-Veri.json) açın. Görev dosyasında haftanızı ve çalışma yönteminizi seçin. İlgili dosyaları ChatGPT, Gemini veya Claude ile paylaşın. [Ortak talimat ve yarışma kuralları](ekip/01-Ortak-Prompt.txt) her görev metninde de bulunur.
+3. Aşağıdaki görev dosyanızı ve [örnek veriyi](ekip/02-Ornek-Veri.json) açın. Görev dosyasında haftanızı ve çalışma yönteminizi seçin. İlgili dosyaları öğretmeninizin onayladığı yapay zekâ aracıyla paylaşın. [Ortak talimat ve yarışma kuralları](ekip/01-Ortak-Prompt.txt) her görev metninde de bulunur.
 4. Her değişikliği kendi cihazınızda deneyin. Eşiniz aynı denemeyi kendi cihazında tekrarlasın.
 
-| Ekip | Görev dosyası | GitHub dalı | İlk çalışma alanı |
+| Ekip | Görev dosyası | GitHub dalı | Çalışma alanı |
 |---|---|---|---|
-| 1 | [1 · Kayıtlar ve bağlantılar](ekip/Gorevler/Ogrenci-1.txt) | `database` | `supabase/`, `backend/` |
-| 1 | [2 · Puanlama ve akış](ekip/Gorevler/Ogrenci-2.txt) | `scoring` | `backend/scoring/` |
+| 1 | [1 · Kayıtlar ve bağlantılar](ekip/Gorevler/Ogrenci-1.txt) | `database` | `backend/kayitlar.mjs`, `test/` |
+| 1 | [2 · Puanlama ve akış](ekip/Gorevler/Ogrenci-2.txt) | `scoring` | `backend/yildiz.mjs`, `test/` |
 | 2 | [3 · Yönetim paneli](ekip/Gorevler/Ogrenci-3.txt) | `admin` | `frontend/admin/` |
 | 2 | [4 · Mobil jüri](ekip/Gorevler/Ogrenci-4.txt) | `jury` | `frontend/jury/` |
 | 3 | [5 · Logo ve görsel kimlik](ekip/Gorevler/Ogrenci-5.txt) | `design` | `public/kimlik/` |
 | 3 | [6 · Sahne görselleri](ekip/Gorevler/Ogrenci-6.txt) | `backgrounds` | `public/sahneler/` |
 | 4 | [7 · Sahne ve animasyon](ekip/Gorevler/Ogrenci-7.txt) | `stage` | `frontend/stage/` |
 | 4 | [8 · Müzik ve efektler](ekip/Gorevler/Ogrenci-8.txt) | `audio` | `public/ses/` |
+
+Ortak dosyalar `backend/yarisma.mjs`, `frontend/main.tsx`, `frontend/contest.ts`, `frontend/style.css` ve `package.json` dosyalarıdır. Bunları değiştirmeden önce teknik koordinatöre sorun. Uygulanmış veritabanı geçişlerini değiştirmeyin.
+
+Bağlantılı işlerde ekranla sunucu arasında gidecek alanları koddan önce birlikte yazın. Öğrenci 1 ile 3 kayıtları, 2 ile 4 yıldızı, 2 ile 7 sonuç gösterimini kararlaştırır.
 
 Yeni klasörleri ilk dosyanızı eklerken oluşturun. Ham medya dosyalarını ekip içinde saklayın. Depoya yalnızca yayımlanmasına izin verilen, uygulamaya hazır dosyaları ekleyin.
 
@@ -69,15 +73,16 @@ Rejiyi bilgisayarda [127.0.0.1:4173/admin](http://127.0.0.1:4173/admin) üzerind
 ## Değişiklikleri birleştirme
 
 - **Her oturumda** GitHub Desktop ile Fetch origin yapın. Kendi görev dalınızda güncel `development` değişikliklerini alın. Ortak dosyalardaki değişiklikleri önce teknik koordinatörle konuşun.
+- **Göndermeden önce** `npm run build` ve `npm test` çalıştırın. Testi geçirmek için testi silmeyin.
 - **Her teslimde** küçük bir değişikliği kaydedip kendi dalınıza gönderin. Pull Request açarken hedef olarak `development` seçin. Ne değiştiğini, nasıl denediğinizi ve sonucu yazın. Yazma yetkisi için öğretmenin GitHub daveti gerekir.
 - **Öğretmenler** çalışmaları `development` üzerinde birlikte sınar. Onaylanan sürümü `main` dalına alır. Bu bir ekip çalışma kuralıdır. GitHub dal koruması ayrıca yapılandırılır.
 
 | Hafta | Birlikte gösterilecek sonuç |
 |---|---|
-| 1 | Grup ve bireysel yarışmacı üç ekranda aynı anda görünür. |
-| 2 | Mobil jüri bağlanır, kendi kartını gönderir. Puanlar sahnede görünmez. |
-| 3 | 30 saniye, eksik kart, yeniden bağlantı, Altın Yıldız ve eşit dereceler denenir. |
-| 4 | Telefonda ve projeksiyonda tam prova yapılır. Yedekten dönüş sınanır. |
+| 1 | Herkes hazır oylama provasını çalıştırır ve küçük bir ilk teslim yapar. Ortak alanlar yazılıdır. |
+| 2 | Kurgusal yarışmacı ve jüri formdan eklenir. QR ile giriş yapılır. İkonlar ve zeminler hazırdır. |
+| 3 | Altın Yıldız, sıralama, eşit dereceler, animasyon ve sesler birlikte çalışır. |
+| 4 | Yeni özellik eklenmez. Telefonda ve projeksiyonda tam prova yapılır. Yedekten dönüş sınanır. |
 
 ## Teknik koordinatör için bulut provası
 

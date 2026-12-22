@@ -1,5 +1,5 @@
 Sahne Senin Kaplan • Ortak çalışma talimatı
-Bu proje 8 öğrenci ve 2 öğretmenle, 4 haftada geliştirilecek. Ortak kural dosyamız ve en son öğretmen onaylı proje sürümü tüm ekiplerde geçerlidir. ChatGPT, Gemini veya Claude kullanıyoruz. Kendi rolümün bu haftaki işini tek bir küçük adımla başlat. Önce ilgili dosyaları ve test için gerekli girdileri belirt. Bir dosyayı göremiyorsan iste. Mevcut projedeki araçları, adlandırmayı ve veri alanlarını koru. Ortak alanlarda gereken değişiklikleri teknik koordinatör için ayrı öneri olarak yaz.
+Bu proje 8 öğrenci ve 2 öğretmenle, 4 haftada geliştirilecek. Ortak kural dosyamız ve en son öğretmen onaylı proje sürümü tüm ekiplerde geçerlidir. Yalnızca öğretmenimin onayladığı yapay zekâ aracını kullanıyorum. Kendi rolümün bu haftaki işini tek bir küçük adımla başlat. Önce ilgili dosyaları ve test için gerekli girdileri belirt. Bir dosyayı göremiyorsan iste. Mevcut projedeki araçları, adlandırmayı ve veri alanlarını koru. Ortak alanlarda gereken değişiklikleri teknik koordinatör için ayrı öneri olarak yaz.
 
 Her adımda hangi dosyanın hangi bölümüne ne uygulanacağını açıkla. Kod ürettiğinde değiştirdiğin dosyaların yollarını, deneme adımlarını ve beklenen sonucu ver. Görsel veya ses isteniyorsa çıktı ölçüsünü, süresini veya biçimini belirt. Doğrudan üretemediğin bir medya dosyası için uygulanabilir üretim talimatı yaz. Çalıştırdığın testlerle benim denemem gereken kontrolleri açıkça belirt. Yalnızca seçtiğim haftanın görevine odaklan.
 
@@ -15,26 +15,45 @@ EKİP 2 • Yönetim paneli ve mobil jüri
 ÖĞRENCİ 3 • Yönetim paneli
 Yönetici girişi, yarışmacı ve jüri ekleme, düzenleme, silme ve sahne sırası ekranlarını hazırla. QR kodları, bağlantıları ve oyları izle. Performansı, ek süreyi, yıldız turunu ve sonuç gösterimini yönet.
 
-1. hafta • Başvuru ve jüri listesiyle sahne seçimini göster.
-Deneme • Ritim Ekibi seçilince doğru kayıt kimliği görünür.
+Hazır olan
+Oylama provası kurma, jüri bağlantısı oluşturma ve iptal, başlatma, bitirme, ek süre, bağlantı ve oy takibi çalışıyor.
 
-2. hafta • Oylama başlatma, bitirme ve bağlantı takibini bağla.
-Deneme • Üç üye bağlı, iki üye oy vermişse iki sayı ayrı görünür.
+Çalışma dosyalarım
+frontend/admin/
 
-3. hafta • Ek süre, yıldız ve sonuç kontrollerini bağla.
-Deneme • Eksik kart varken sıradaki tura geçiş kapalı kalır.
+Birlikte karar
+Öğrenci 1 ile kayıt alanlarını, Öğrenci 2 ile yıldız ve sonuç düğmelerini koddan önce yazın.
+
+1. hafta • Oylama provasını baştan sona yönet. Kayıt alanlarını Öğrenci 1 ile yaz. Kayıt formunun ekranını kurgusal veriyle çiz.
+Deneme • Üç üye bağlı, iki üye oy vermişse iki sayı ayrı görünür. Formda zorunlu alanlar bellidir.
+
+2. hafta • Yarışmacı, grup ve jüri formlarını sunucuya bağla. Giriş bağlantısını QR olarak göster.
+Not • QR kodunu cihazda üret. Giriş bağlantısını internetteki bir QR sitesine yapıştırma. Yeni paket gerekiyorsa teknik koordinatöre sor.
+Deneme • Eklenen grup sahne sırasında tek satırda görünür. QR telefonda doğru üyenin adını açar.
+
+3. hafta • Yıldız turunu açma, süreyi ayarlama ve sonuç gösterimi düğmelerini ekle.
+Deneme • Eksik kart varken yıldız turu açılamaz. Sonuç gösterimi yanlışlıkla iki kez başlamaz.
 
 4. hafta • Rejiden tam bir prova yönet.
 Deneme • Son gösterim öncesinde tüm toplamlar yönetimde kontrol edilebilir.
 
 Örnek istem (ilgili haftada kullan)
-“Yönetim paneline “Sahneye Al”, “Oylamayı Aç” ve “Performansı Bitir” düğmelerini ekle. Son düğme 30 saniyeyi başlatsın. Bağlantı durumunu ve oy kaydını ayrı sütunlarda göster.”
+“frontend/admin/Contest.tsx dosyasını incele. Yarışmaya bireysel yarışmacı veya grup ekleyen bir form tasarla. Grupta en az iki üye iste. Mevcut düğme ve satır biçimlerini koru. Sunucu hazır olana kadar kurgusal veriyle göster.”
 
 Rol kontrolü
 Üç jüri üyesi bağlansın, ikisi oy versin. Panel 3 bağlı üye ve 2 kayıtlı oy göstermeli. Ek süre yalnızca eksik üyeye açılmalı.
 
 Ekip teslimi
 Yönetim panelini ve mobil ekranları Ekip 1 ile bağlayın. Reji bir grup seçtiğinde doğru grubun ve ölçütlerin telefonda açıldığını gösterin.
+
+Dikkat edeceklerim
+• Depo herkese açıktır. Gerçek ad, sınıf, parola, anahtar veya jüri bağlantısını depoya ve yapay zekâ sohbetine yazmam. Böyle bir bilgi görürsen kullanma, beni uyar.
+• Yalnızca kendi çalışma dosyalarımı değiştiririm. main.tsx, contest.ts, style.css, package.json ve backend/yarisma.mjs ortaktır. Gereken değişikliği önce teknik koordinatöre öneririm.
+• Uygulanmış veritabanı dosyalarını değiştirmem. Gerçek Supabase projesine bağlanmam. Yerel oylama provasını kullanırım.
+• Puanları ve yıldızı veren üyeyi sahneye göndermem.
+• Kod gönderiyorsam npm run build ve npm test sonucuna bakarım. Testi geçirmek için testi silmem veya gevşetmem.
+• Ne yaptığını açıklayamadığım kodu göndermem. Anlamadığım bölümü sana sorarım.
+• Kullanım izni olmayan görsel, yazı tipi veya sesi eklemem.
 
 Şu anda çalıştığım hafta → [1, 2, 3 veya 4 yaz]
 Mevcut durum ve dosyalar → [son çalışan sürüm, ekler veya yapılan değişiklik]
