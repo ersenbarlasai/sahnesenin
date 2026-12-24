@@ -155,7 +155,9 @@ function Card({ view, send }: { view: JuryView; send: Send }) {
   const locked = card.status !== 'taslak';
   const shown = locked ? card.scores : scores;
   const missing = shown.filter(n => n === null).length;
-  const canEdit = card.open && !submitting && seconds !== 0;
+  // Süre dolduğunda veya reji kartı kapattığında seçim yapılamaz. Alt şerit de bunu söylemeli.
+  const closed = !card.open || seconds === 0;
+  const canEdit = !closed && !submitting;
   const urgent = view.stage === 'eksik' || view.stage === 'ek_sure';
 
   return <>
@@ -183,10 +185,14 @@ function Card({ view, send }: { view: JuryView; send: Send }) {
       <small role="status">
         {sync === 'retry' ? 'Bağlantı yok. Seçimleriniz yeniden gönderiliyor…'
           : sync === 'saving' ? 'Kaydediliyor…'
+          : submitting ? 'Kartınız gönderiliyor…'
+          : closed ? 'Kart şu an kapalı. Seçimleriniz taslak olarak saklandı.'
           : missing ? missing + ' ölçüt kaldı. Seçimler taslak olarak saklanır.'
           : 'Taslak hazır. Gönderdikten sonra değiştiremezsiniz.'}
       </small>
-      <button disabled={!canEdit || missing > 0} onClick={submit}>{submitting ? 'Gönderiliyor…' : 'Kartı gönder'}</button>
+      {/* Kapalı kartta düğme gizlenir. Devre dışı düğme ortak stilde turuncu kaldığı için basılabilir sanılıyordu. */}
+      {(!closed || submitting) &&
+        <button disabled={!canEdit || missing > 0} onClick={submit}>{submitting ? 'Gönderiliyor…' : 'Kartı gönder'}</button>}
     </div>}
   </>;
 }
