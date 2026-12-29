@@ -76,7 +76,7 @@ Rejiyi bilgisayarda [127.0.0.1:4173/admin](http://127.0.0.1:4173/admin) üzerind
 
 - **Her oturumda** GitHub Desktop ile Fetch origin yapın. Kendi görev dalınızda güncel `development` değişikliklerini alın. Ortak dosyalardaki değişiklikleri önce teknik koordinatörle konuşun.
 - **Göndermeden önce** `npm run build` ve `npm test` çalıştırın. Testi geçirmek için testi silmeyin.
-- **Her teslimde** küçük bir değişikliği kaydedip kendi dalınıza gönderin. Pull Request açarken hedef olarak `development` seçin. Ne değiştiğini, nasıl denediğinizi ve sonucu yazın. Yazma yetkisi için öğretmenin GitHub daveti gerekir.
+- **Her teslimde** küçük bir değişikliği kaydedip kendi dalınıza gönderin. Pull Request açarken hedef olarak `development` seçin. Ne değiştiğini, nasıl denediğinizi ve sonucu yazın. Yazma yetkisi için öğretmenin GitHub daveti gerekir. Altı öğrenci dalında (`scoring`, `jury`, `design`, `backgrounds`, `stage`, `audio`) otomatik klasör kontrolü çalışır. Görev alanı dışındaki dosyaları kırmızı uyarıyla gösterir.
 - **Öğretmenler** çalışmaları `development` üzerinde birlikte sınar. Onaylanan sürümü `main` dalına alır. Bu bir ekip çalışma kuralıdır. GitHub dal koruması ayrıca yapılandırılır.
 
 | Hafta | Birlikte gösterilecek sonuç |

@@ -1,0 +1,30 @@
+name: Klasör kontrolü
+
+on:
+  pull_request:
+    branches: [development]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  alan:
+    name: Dosyalar görev alanında mı?
+    if: contains(fromJSON('["scoring","jury","design","backgrounds","stage","audio"]'), github.head_ref)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Öğrencinin dalı değil, onaylı development sürümündeki kontrol çalışır.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.ref }}
+          persist-credentials: false
+      - name: Değişen dosyaları kontrol et
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DAL: ${{ github.head_ref }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" > "$RUNNER_TEMP/dosyalar.json"
+          node .github/klasor-kontrolu.mjs "$RUNNER_TEMP/dosyalar.json"
