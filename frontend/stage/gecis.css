@@ -12,7 +12,52 @@
   to { opacity: 1; transform: none; }
 }
 
-/* Hareketi azalt ayarı açıksa geçiş kapanır. */
+/* Ekran taşması: sahne her zaman tam bir ekran yüksekliğindedir, aşağı uzamaz.
+   Boyutlar hem genişliğe hem yüksekliğe göre küçülür (16:9 projeksiyon). */
+main.sahne-ekrani {
+  position: relative;
+  height: 100vh;
+  min-height: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 5vh 7vw;
+}
+main.sahne-ekrani::before { height: min(9vh, 110px); margin-bottom: 3vh; flex-shrink: 0; }
+main.sahne-ekrani strong { font-size: min(2.4vw, 4vh, 45px); }
+main.sahne-ekrani h1 {
+  font-size: min(9vw, 15vh, 170px);
+  max-width: 80%;
+  margin: 1.5vh 0 1vh;
+  /* En fazla üç satır. Daha uzun ad sonunda … ile kısalır. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  overflow-wrap: normal;
+}
+main.sahne-ekrani h1.uzun { font-size: min(6.2vw, 10.5vh, 120px); }
+main.sahne-ekrani h1.cok-uzun { font-size: min(4.6vw, 8vh, 90px); }
+main.sahne-ekrani p { font-size: min(3.3vw, 5vh, 54px); margin: .5vh 0; }
+main.sahne-ekrani .judges { margin-top: 4vh; gap: 1vh 1vw; }
+main.sahne-ekrani .judges span { font-size: min(2vw, 3.4vh, 35px); }
+main.sahne-ekrani .judges.kalabalik span { font-size: min(1.6vw, 2.8vh, 30px); padding: .4em .85em; }
+
+/* Kategori geçişi: kategori değişince turuncu bir şerit ekranı soldan sağa geçer. */
+.kategori-gecis {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 0 30%, #f36c21cc 45% 55%, transparent 70%);
+  transform: translateX(-100%);
+  animation: kategori-gec 1.1s cubic-bezier(.6, 0, .3, 1) both;
+}
+@keyframes kategori-gec {
+  to { transform: translateX(100%); }
+}
+
+/* Hareketi azalt ayarı açıksa geçişler kapanır. */
 @media (prefers-reduced-motion: reduce) {
   .stage .giris { animation: none; }
+  .kategori-gecis { display: none; }
 }

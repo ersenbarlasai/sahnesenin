@@ -1,0 +1,96 @@
+/* Altın Yıldız, konfeti ve sonuç açıklaması. Renkler marka rehberinden: turuncu, füme, beyaz. */
+main.efekt-ekrani {
+  position: relative;
+  height: 100vh;
+  min-height: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 5vh 7vw;
+  align-items: center;
+  text-align: center;
+}
+main.efekt-ekrani::before { align-self: stretch; height: min(9vh, 110px); margin-bottom: 0; flex-shrink: 0; }
+
+.yildiz-sahne, .sonuc-sahne {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+main.efekt-ekrani h1 { max-width: none; font-size: min(6vw, 10vh, 120px); margin: 2vh 0 1vh; }
+.yildiz-sahne p { font-size: min(2.6vw, 4.4vh, 48px); margin: 0; }
+
+.yildiz-ikon { width: min(22vh, 18vw); height: auto; }
+.yildiz-ikon polygon { fill: none; stroke: var(--turuncu); stroke-width: 4; stroke-linejoin: round; }
+.yildiz-ikon.dolu polygon { fill: var(--turuncu); stroke: #ffb48a; }
+
+/* S02: ilk 0,4 sn yıldız büyür, 2,2 sn yazı sabit kalır, son 0,4 sn söner (toplam 3 sn). */
+.bildirim { animation: bildirim-son 3s linear both; }
+.bildirim .yildiz-ikon { animation: yildiz-buyu .4s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes yildiz-buyu { from { transform: scale(.2); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes bildirim-son { 0%, 86.6% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Konfeti iki yandan açılır. */
+.konfeti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.konfeti i {
+  position: absolute;
+  top: 45%;
+  width: 1.1vh;
+  height: 2.2vh;
+  border-radius: 2px;
+  background: var(--turuncu);
+  opacity: 0;
+  animation: konfeti-sol 2.4s cubic-bezier(.15, .7, .3, 1) var(--d) both;
+}
+.konfeti i.beyaz { background: var(--beyaz); }
+.konfeti i.sol { left: 0; }
+.konfeti i.sag { right: 0; animation-name: konfeti-sag; }
+@keyframes konfeti-sol {
+  10% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--x), calc(var(--y) - 45vh)) rotate(var(--r)); }
+}
+@keyframes konfeti-sag {
+  10% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(var(--x) * -1), calc(var(--y) - 45vh)) rotate(var(--r)); }
+}
+
+/* Sonuç açıklaması. */
+.sonuc-sahne > strong { font-size: min(2.4vw, 4vh, 45px); }
+.isim-gecisi {
+  font-size: min(5vw, 9vh, 100px);
+  font-weight: 750;
+  color: var(--beyaz);
+  margin: 2vh 0;
+  min-height: 1.3em;
+  opacity: .55;
+}
+.dereceler {
+  list-style: none;
+  margin: 2vh 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2vh;
+  width: 100%;
+}
+.derece {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 2vw;
+  font-weight: 750;
+  animation: derece-ac .7s cubic-bezier(.2, 1.2, .4, 1) both;
+}
+.derece b { color: var(--turuncu); }
+.derece.d3 { font-size: min(3.6vw, 6vh, 70px); }
+.derece.d2 { font-size: min(4.4vw, 7.5vh, 86px); }
+.derece.d1 { font-size: min(6vw, 10vh, 120px); }
+.derece span { overflow-wrap: anywhere; }
+@keyframes derece-ac { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .bildirim, .bildirim .yildiz-ikon, .derece { animation: none; }
+  .konfeti { display: none; }
+}
